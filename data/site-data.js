@@ -155,6 +155,18 @@ window.SITE_DATA = {
       tags: ['Leadership', 'Full-Stack', 'Mobile', 'Data']
     },
     {
+      role: 'Computer Science Teacher',
+      org: 'Barki College System, Peshawar',
+      period: 'Jan 2026 — Jun 2026',
+      type: 'Contract',
+      summary: 'Taught Computer Science to FSc-level students on a six-month contract.',
+      points: [
+        'Delivered lectures, prepared lesson plans and conducted assessments',
+        'Evaluated student performance and gave academic guidance on core computer science concepts'
+      ],
+      tags: ['Teaching', 'Computer Science', 'Mentoring']
+    },
+    {
       role: 'Volunteer Tutor',
       org: 'Community',
       period: 'Volunteer',
