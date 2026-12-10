@@ -80,7 +80,7 @@ window.SITE_DATA = {
         'Responsive React front end for customers and providers'
       ],
       stack: ['MongoDB', 'Express', 'React', 'Node.js'],
-      links: [{ label: 'GitHub profile', url: 'https://github.com/MuhammadAfridi1' }]
+      links: [{ label: 'View source on GitHub', url: 'https://github.com/MuhammadAfridi1/servenear' }]
     },
     {
       id: 'spotify-artistic-player',
