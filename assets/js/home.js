@@ -269,7 +269,7 @@
         <span class="xp-node" aria-hidden="true"></span>
         <article class="xp-card">
           <div>
-            ${x.logo ? `<img class="xp-logo" src="${esc(x.logo)}" alt="${esc(x.org)} logo" loading="lazy">` : ''}
+            ${x.logo ? `<img class="xp-logo${x.logoTile ? ' xp-logo--tile' : ''}" src="${esc(x.logo)}" alt="${esc(x.org)} logo" loading="lazy">` : ''}
             <p class="xp-period">${esc(x.period)}</p>
             <span class="xp-type">${esc(x.type)}</span>
           </div>

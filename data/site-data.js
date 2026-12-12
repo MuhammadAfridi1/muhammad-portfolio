@@ -157,6 +157,8 @@ window.SITE_DATA = {
     {
       role: 'Computer Science Teacher',
       org: 'Barki College System, Peshawar',
+      logo: 'images/barki-logo.svg',
+      logoTile: true,
       period: 'Jan 2026 — Jun 2026',
       type: 'Contract',
       summary: 'Taught Computer Science to FSc-level students on a six-month contract.',
