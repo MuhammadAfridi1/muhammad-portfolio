@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muhammad Saad Afridi — Developer & Founder of SAMUFORGE</title>
+<title>Muhammad Saad Afridi | Developer & Founder of SAMUFORGE</title>
 <meta name="description" content="Portfolio of Muhammad Saad Afridi: Computer Science student at University of the People, software developer and founder of SAMUFORGE. Projects in Java, MERN, Python and data analysis.">
 <meta name="author" content="Muhammad Saad Afridi">
 <meta name="robots" content="index, follow">
@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-<meta property="og:title" content="Muhammad Saad Afridi — Developer & Founder of SAMUFORGE">
+<meta property="og:title" content="Muhammad Saad Afridi | Developer & Founder of SAMUFORGE">
 <meta property="og:description" content="Software developer, Computer Science student and founder of SAMUFORGE.">
 <meta property="og:image" content="https://muhammadsaadafridi.me/images/OpenGraph.png">
 <meta property="og:url" content="https://muhammadsaadafridi.me/">
@@ -23,13 +23,18 @@
 <script>
   /* Apply saved theme before paint to avoid a flash */
   if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+  (function () {
+    var s = localStorage.getItem('scheme'), d = document.documentElement;
+    if (s && /^(ocean|violet|amber)$/.test(s)) d.setAttribute('data-scheme', s);
+    if (localStorage.getItem('cvd') === 'on') d.setAttribute('data-cvd', 'on');
+  })();
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css?v=202612121715">
-<link rel="stylesheet" href="assets/css/assistant.css?v=202612121715">
+<link rel="stylesheet" href="assets/css/main.css?v=202612121734">
+<link rel="stylesheet" href="assets/css/assistant.css?v=202612121734">
 
 <script type="application/ld+json">
 {
@@ -80,6 +85,9 @@
     </ul>
     <div class="nav-actions">
       <button class="kbd-btn" type="button" id="paletteOpen" aria-label="Open command menu"><kbd>Ctrl</kbd><kbd>K</kbd></button>
+      <button class="appearance-toggle" type="button" aria-label="Colour scheme and accessibility" aria-haspopup="dialog" aria-expanded="false">
+        <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.2" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>
+      </button>
       <button class="theme-toggle" type="button" aria-label="Toggle colour theme">
         <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
         <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
@@ -332,11 +340,11 @@
   </div>
 </div>
 
-<script src="data/site-data.js?v=202612121715"></script>
-<script src="data/documents.js?v=202612121715"></script>
-<script src="assets/js/core.js?v=202612121715"></script>
-<script src="assets/js/library.js?v=202612121715"></script>
-<script src="assets/js/home.js?v=202612121715"></script>
-<script src="assets/js/assistant.js?v=202612121715"></script>
+<script src="data/site-data.js?v=202612121734"></script>
+<script src="data/documents.js?v=202612121734"></script>
+<script src="assets/js/core.js?v=202612121734"></script>
+<script src="assets/js/library.js?v=202612121734"></script>
+<script src="assets/js/home.js?v=202612121734"></script>
+<script src="assets/js/assistant.js?v=202612121734"></script>
 </body>
 </html>

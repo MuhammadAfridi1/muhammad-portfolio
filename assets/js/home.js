@@ -63,7 +63,7 @@
     const hero = $('#home');
     let w, h, dpr, nodes = [], color = '34, 214, 216', running = true;
 
-    function readColor() { color = document.documentElement.classList.contains('light') ? '0, 143, 148' : '34, 214, 216'; }
+    function readColor() { color = getComputedStyle(document.documentElement).getPropertyValue('--particle').trim() || '34, 214, 216'; }
     function resize() {
       dpr = Math.min(devicePixelRatio || 1, 2);
       w = hero.offsetWidth; h = hero.offsetHeight;

@@ -30,6 +30,8 @@
   --accent: var(--cyan);
   --accent-ink: #021414;
   --glow: rgba(34, 214, 216, 0.18);
+  --particle: 34, 214, 216;
+  --live: #4ADE80;
 
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -58,6 +60,8 @@ html.light {
   --accent: #008F94;
   --accent-ink: #FFFFFF;
   --glow: rgba(0, 143, 148, 0.14);
+  --particle: 0, 143, 148;
+  --live: #16A34A;
 }
 
 /* ---------- 2. Base ---------- */
@@ -185,8 +189,10 @@ body.is-loading { overflow: hidden; }
 .nav-actions { display: flex; align-items: center; gap: 10px; }
 .kbd-btn { display: inline-flex; gap: 3px; padding: 6px; border-radius: 10px; color: var(--fg-muted); transition: background-color .2s; }
 .kbd-btn:hover { background: var(--surface); }
-.theme-toggle { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); transition: border-color .25s, transform .4s var(--ease); }
+.theme-toggle, .appearance-toggle { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); transition: border-color .25s, transform .4s var(--ease); }
 .theme-toggle:hover { border-color: var(--accent); transform: rotate(25deg); }
+.appearance-toggle { position: relative; }
+.appearance-toggle:hover, .appearance-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
 .theme-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .theme-icon-moon { display: none; }
 html.light .theme-icon-sun { display: none; }
@@ -282,8 +288,8 @@ body.menu-open { overflow: hidden; }
   border: 1px solid var(--line); background: var(--surface); backdrop-filter: blur(8px);
   font: 500 12px var(--font-mono); color: var(--fg-muted); margin-bottom: 28px;
 }
-.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 0 0 rgba(74,222,128,.6); animation: ping 2s infinite; }
-@keyframes ping { 70% { box-shadow: 0 0 0 9px rgba(74,222,128,0); } 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); } }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 60%, transparent); animation: ping 2s infinite; }
+@keyframes ping { 70% { box-shadow: 0 0 0 9px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 .status-sep { opacity: .4; }
 
 .hero-name { font-size: clamp(44px, 7.2vw, 104px); font-weight: 600; letter-spacing: -0.045em; line-height: .95; }
@@ -441,7 +447,7 @@ main { position: relative; z-index: 1; }
   border: 1px solid var(--line-strong); transition: background-color .3s, color .3s, transform .5s var(--ease), border-color .3s;
 }
 .project-card:hover .project-open { background: var(--c); border-color: var(--c); color: #021414; transform: rotate(-45deg); }
-.live-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, #4ADE80 14%, transparent); color: #4ADE80; font-size: 11px; }
+.live-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--live) 14%, transparent); color: var(--live); font-size: 11px; }
 .live-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: ping 2s infinite; }
 
 /* --- Animated project art --- */
@@ -747,3 +753,95 @@ html.light .tech-dark { background: none; padding: 0; }
 
 /* Experience logos on a white tile (for full-colour seals) */
 .xp-logo--tile { background: #fff; padding: 4px; box-shadow: 0 10px 24px -12px rgba(0,0,0,.55); border: 1px solid var(--line); }
+
+/* =====================================================================
+   Colour schemes (data-scheme on <html>) — Teal is the default
+   ===================================================================== */
+html[data-scheme="ocean"]:not(.light) {
+  --teal-dark: #0D4A9E; --teal: #1E6FD9; --teal-bright: #3B8BF0; --cyan: #5AB0FF;
+  --bg: #03060C; --bg-2: #060C17; --surface: rgba(14, 26, 48, 0.55); --surface-solid: #0B1628;
+  --fg-muted: #A9B6CA; --fg-dim: #6C7B93; --accent-ink: #020814;
+  --glow: rgba(90, 176, 255, 0.18); --particle: 90, 176, 255;
+}
+html.light[data-scheme="ocean"] {
+  --teal: #1E63C8; --cyan: #3B8BF0; --bg: #F4F6FA; --bg-2: #E8EDF5; --fg: #050B16; --fg-muted: #44546E; --fg-dim: #6A7891;
+  --accent: #1E63C8; --glow: rgba(30, 99, 200, 0.13); --particle: 30, 99, 200;
+}
+html[data-scheme="violet"]:not(.light) {
+  --teal-dark: #4A2FB0; --teal: #6D4AE0; --teal-bright: #8B6CF2; --cyan: #B39CFF;
+  --bg: #06050C; --bg-2: #0C0A17; --surface: rgba(30, 24, 52, 0.55); --surface-solid: #15112A;
+  --fg-muted: #B9B3CD; --fg-dim: #7E7795; --accent-ink: #0B0618;
+  --glow: rgba(179, 156, 255, 0.18); --particle: 179, 156, 255;
+}
+html.light[data-scheme="violet"] {
+  --teal: #6239D4; --cyan: #8B6CF2; --bg: #F6F5FA; --bg-2: #ECE9F5; --fg: #0B0716; --fg-muted: #514A6B; --fg-dim: #77708F;
+  --accent: #6239D4; --glow: rgba(98, 57, 212, 0.12); --particle: 98, 57, 212;
+}
+html[data-scheme="amber"]:not(.light) {
+  --teal-dark: #8A5410; --teal: #C9801A; --teal-bright: #E39A2A; --cyan: #F5B84C;
+  --bg: #0A0704; --bg-2: #120D07; --surface: rgba(46, 33, 16, 0.55); --surface-solid: #1C150B;
+  --fg-muted: #C8BBA5; --fg-dim: #8E806A; --accent-ink: #1A1000;
+  --glow: rgba(245, 184, 76, 0.16); --particle: 245, 184, 76;
+}
+html.light[data-scheme="amber"] {
+  --teal: #9A5E06; --cyan: #C9801A; --bg: #FAF7F2; --bg-2: #F2ECE2; --fg: #140D04; --fg-muted: #5E5140; --fg-dim: #857761;
+  --accent: #9A5E06; --glow: rgba(154, 94, 6, 0.12); --particle: 154, 94, 6;
+}
+
+/* ---------- Colour-blind friendly (Okabe–Ito blue / orange) ----------
+   Overrides any scheme's accent; status uses orange instead of green,
+   and links get underlines so meaning never depends on colour alone. */
+html[data-cvd="on"]:not(.light) {
+  --teal-dark: #004E7A; --teal: #0072B2; --teal-bright: #3A9AD9; --cyan: #56B4E9;
+  --accent-ink: #04121C; --glow: rgba(86, 180, 233, 0.18); --particle: 86, 180, 233; --live: #E69F00;
+}
+html.light[data-cvd="on"] {
+  --teal: #0072B2; --cyan: #3A9AD9; --accent: #0072B2; --glow: rgba(0, 114, 178, 0.12); --particle: 0, 114, 178; --live: #B26B00;
+}
+html[data-cvd="on"] p a, html[data-cvd="on"] li a, html[data-cvd="on"] .asst-msg a, html[data-cvd="on"] .link-underline {
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px;
+}
+html[data-cvd="on"] :focus-visible { outline: 3px solid var(--live) !important; outline-offset: 3px; }
+html[data-cvd="on"] .chip.is-active, html[data-cvd="on"] .asst-chip:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Appearance panel ---------- */
+.appearance-panel {
+  position: fixed; z-index: 450; top: calc(var(--nav-h) - 4px); right: max(12px, calc((100vw - var(--container)) / 2));
+  width: min(320px, calc(100vw - 24px)); padding: 18px;
+  background: var(--surface-solid); color: var(--fg); border: 1px solid var(--line-strong); border-radius: 18px;
+  box-shadow: 0 30px 70px -20px rgba(0,0,0,.55);
+  opacity: 0; transform: translateY(-8px) scale(.98); transform-origin: top right; transition: opacity .2s, transform .25s var(--ease);
+}
+.appearance-panel.is-open { opacity: 1; transform: none; }
+.appearance-panel[hidden] { display: none; }
+.appearance-panel h2 { font: 600 15px var(--font-display); margin: 0 0 2px; letter-spacing: -0.01em; }
+.appearance-panel .ap-sub { font-size: 13px; color: var(--fg-muted); margin: 0 0 14px; }
+.ap-label { font: 500 11px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-dim); margin: 0 0 10px; }
+.ap-schemes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; }
+.ap-scheme {
+  display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 10px 4px 8px; border-radius: 12px; cursor: pointer;
+  background: transparent; border: 1px solid var(--line); color: var(--fg-muted); font: 500 12px var(--font-body);
+  transition: border-color .2s, color .2s, background-color .2s;
+}
+.ap-scheme:hover { border-color: var(--line-strong); color: var(--fg); }
+.ap-scheme[aria-checked="true"] { border-color: var(--accent); color: var(--fg); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.ap-swatch { width: 30px; height: 30px; border-radius: 50%; position: relative; background: linear-gradient(135deg, var(--s1), var(--s2)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
+.ap-scheme[aria-checked="true"] .ap-swatch::after {
+  content: ''; position: absolute; inset: 0; margin: auto; width: 11px; height: 6px; border: 2px solid #fff; border-top: 0; border-right: 0;
+  transform: translateY(-2px) rotate(-45deg);
+}
+.ap-scheme:disabled { opacity: .45; cursor: not-allowed; }
+.ap-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); cursor: pointer; width: 100%; background: transparent; color: var(--fg); text-align: left; font: inherit; }
+.ap-switch:hover { border-color: var(--line-strong); }
+.ap-switch strong { display: block; font: 600 14px var(--font-body); }
+.ap-switch small { display: block; font-size: 12.5px; color: var(--fg-muted); line-height: 1.4; margin-top: 2px; }
+.ap-track { flex: none; width: 42px; height: 24px; border-radius: 999px; background: var(--line-strong); position: relative; transition: background-color .2s; }
+.ap-track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .25s var(--ease-spring); box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+.ap-switch[aria-checked="true"] .ap-track { background: var(--accent); }
+.ap-switch[aria-checked="true"] .ap-track::after { transform: translateX(18px); }
+.ap-reset { margin-top: 12px; background: none; border: 0; padding: 4px 0; color: var(--fg-muted); font: 500 13px var(--font-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.ap-reset:hover { color: var(--fg); }
+.ap-note { font-size: 12px; color: var(--fg-dim); margin: 8px 0 0; }
+@media (max-width: 980px) {
+  .appearance-panel { right: 12px; }
+}

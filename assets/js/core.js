@@ -43,6 +43,111 @@
     toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
   }));
 
+  /* ---------- Appearance: colour schemes + colour-blind mode ----------
+     Teal is the default for first-time visitors (nothing stored). */
+  const SCHEMES = [
+    { id: 'teal',   name: 'Teal',   s1: '#22D6D8', s2: '#008F94' },
+    { id: 'ocean',  name: 'Ocean',  s1: '#5AB0FF', s2: '#1E6FD9' },
+    { id: 'violet', name: 'Violet', s1: '#B39CFF', s2: '#6D4AE0' },
+    { id: 'amber',  name: 'Amber',  s1: '#F5B84C', s2: '#C9801A' }
+  ];
+  const store = {
+    get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+  };
+  function syncThemeColor() {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim() || '#030909');
+  }
+  function applyAppearance(scheme, cvd) {
+    if (scheme && scheme !== 'teal') root.setAttribute('data-scheme', scheme); else root.removeAttribute('data-scheme');
+    if (cvd) root.setAttribute('data-cvd', 'on'); else root.removeAttribute('data-cvd');
+    store.set('scheme', scheme && scheme !== 'teal' ? scheme : null);
+    store.set('cvd', cvd ? 'on' : null);
+    syncThemeColor();
+    document.dispatchEvent(new CustomEvent('themechange', { detail: { light: root.classList.contains('light') } }));
+  }
+  document.addEventListener('themechange', syncThemeColor);
+
+  (function appearancePanel() {
+    const buttons = $$('.appearance-toggle');
+    if (!buttons.length) return;
+    const panel = document.createElement('div');
+    panel.className = 'appearance-panel';
+    panel.id = 'appearancePanel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', 'Appearance settings');
+    panel.hidden = true;
+    panel.innerHTML = `
+      <h2>Appearance</h2>
+      <p class="ap-sub">Personalise the colours. Your choice is saved on this device.</p>
+      <p class="ap-label" id="apSchemeLabel">Colour scheme</p>
+      <div class="ap-schemes" role="radiogroup" aria-labelledby="apSchemeLabel">
+        ${SCHEMES.map((s) => `<button type="button" class="ap-scheme" role="radio" data-scheme="${s.id}" style="--s1:${s.s1};--s2:${s.s2}"><span class="ap-swatch" aria-hidden="true"></span>${s.name}</button>`).join('')}
+      </div>
+      <p class="ap-label">Accessibility</p>
+      <button type="button" class="ap-switch" role="switch" id="apCvd">
+        <span><strong>Colour-blind friendly</strong><small>Blue and orange palette that stays distinct for red-green colour blindness, with underlined links.</small></span>
+        <span class="ap-track" aria-hidden="true"></span>
+      </button>
+      <p class="ap-note" id="apNote" hidden>Colour-blind mode sets the accent colours; the scheme still changes the background tint.</p>
+      <button type="button" class="ap-reset" id="apReset">Reset to default</button>`;
+    document.body.appendChild(panel);
+
+    const current = () => ({ scheme: root.getAttribute('data-scheme') || 'teal', cvd: root.getAttribute('data-cvd') === 'on' });
+    function render() {
+      const { scheme, cvd } = current();
+      $$('.ap-scheme', panel).forEach((b) => {
+        const on = b.dataset.scheme === scheme;
+        b.setAttribute('aria-checked', String(on));
+        b.tabIndex = on ? 0 : -1;
+      });
+      $('#apCvd', panel).setAttribute('aria-checked', String(cvd));
+      $('#apNote', panel).hidden = !cvd;
+    }
+    let opener = null;
+    function open(btn) {
+      opener = btn;
+      render();
+      panel.hidden = false;
+      requestAnimationFrame(() => panel.classList.add('is-open'));
+      buttons.forEach((b) => b.setAttribute('aria-expanded', 'true'));
+      const sel = panel.querySelector('.ap-scheme[aria-checked="true"]');
+      if (sel) sel.focus({ preventScroll: true });
+    }
+    function close(focusBack) {
+      if (panel.hidden) return;
+      panel.classList.remove('is-open');
+      buttons.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      setTimeout(() => { if (!panel.classList.contains('is-open')) panel.hidden = true; }, 220);
+      if (focusBack && opener) opener.focus();
+    }
+    buttons.forEach((btn) => btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      panel.hidden ? open(btn) : close(false);
+    }));
+    panel.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const s = e.target.closest('.ap-scheme');
+      if (s) { applyAppearance(s.dataset.scheme, current().cvd); render(); return; }
+      if (e.target.closest('#apCvd')) { applyAppearance(current().scheme, !current().cvd); render(); return; }
+      if (e.target.closest('#apReset')) { applyAppearance('teal', false); render(); }
+    });
+    // Arrow keys move between schemes (radio-group pattern)
+    panel.addEventListener('keydown', (e) => {
+      const s = e.target.closest('.ap-scheme');
+      if (!s || !['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
+      e.preventDefault();
+      const all = $$('.ap-scheme', panel);
+      const i = all.indexOf(s) + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1);
+      const next = all[(i + all.length) % all.length];
+      applyAppearance(next.dataset.scheme, current().cvd); render(); next.focus();
+    });
+    document.addEventListener('click', () => close(false));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) close(true); });
+    syncThemeColor();
+  })();
+
   /* ---------- Custom cursor + ambient glow ---------- */
   const cursor = $('.cursor');
   const dot = $('.cursor-dot');
