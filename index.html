@@ -28,17 +28,21 @@
     if (s && /^(ocean|violet|amber)$/.test(s)) d.setAttribute('data-scheme', s);
     if (localStorage.getItem('cvd') === 'on') d.setAttribute('data-cvd', 'on');
     var e = localStorage.getItem('era');
-    if (e && /^(win98|arcade|y2k|future)$/.test(e)) d.setAttribute('data-era', e);
+    if (e && /^(win98|arcade|y2k|future)$/.test(e)) {
+      d.setAttribute('data-era', e);
+      var m = localStorage.getItem('era-light-' + e);
+      d.classList.toggle('light', m ? m === 'light' : (e === 'win98' || e === 'y2k'));
+    }
   })();
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css?v=202612122147">
-<link rel="stylesheet" href="assets/css/music.css?v=202612122147">
-<link rel="stylesheet" href="assets/css/assistant.css?v=202612122147">
-<link rel="stylesheet" href="assets/css/eras.css?v=202612122147">
+<link rel="stylesheet" href="assets/css/main.css?v=202612122156">
+<link rel="stylesheet" href="assets/css/music.css?v=202612122156">
+<link rel="stylesheet" href="assets/css/assistant.css?v=202612122156">
+<link rel="stylesheet" href="assets/css/eras.css?v=202612122156">
 
 <script type="application/ld+json">
 {
@@ -351,14 +355,14 @@
   </div>
 </div>
 
-<script src="data/site-data.js?v=202612122147"></script>
-<script src="data/documents.js?v=202612122147"></script>
-<script src="assets/js/core.js?v=202612122147"></script>
-<script src="data/music.js?v=202612122147"></script>
-<script src="assets/js/music.js?v=202612122147"></script>
-<script src="assets/js/eras.js?v=202612122147"></script>
-<script src="assets/js/library.js?v=202612122147"></script>
-<script src="assets/js/home.js?v=202612122147"></script>
-<script src="assets/js/assistant.js?v=202612122147"></script>
+<script src="data/site-data.js?v=202612122156"></script>
+<script src="data/documents.js?v=202612122156"></script>
+<script src="assets/js/core.js?v=202612122156"></script>
+<script src="data/music.js?v=202612122156"></script>
+<script src="assets/js/music.js?v=202612122156"></script>
+<script src="assets/js/eras.js?v=202612122156"></script>
+<script src="assets/js/library.js?v=202612122156"></script>
+<script src="assets/js/home.js?v=202612122156"></script>
+<script src="assets/js/assistant.js?v=202612122156"></script>
 </body>
 </html>

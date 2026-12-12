@@ -35,8 +35,17 @@
 
   const current = () => (IDS.includes(root.getAttribute('data-era')) ? root.getAttribute('data-era') : 'modern');
 
+  // Classic brightness for each era; the light / dark button flips it and the choice is kept per era
+  const NATURAL_LIGHT = { win98: true, y2k: true, arcade: false, future: false };
+  function lightFor(id) {
+    if (id === 'modern') return store.get('theme') === 'light';
+    const saved = store.get(`era-light-${id}`);
+    return saved ? saved === 'light' : NATURAL_LIGHT[id];
+  }
+
   function setEra(id) {
     if (id === 'modern') root.removeAttribute('data-era'); else root.setAttribute('data-era', id);
+    root.classList.toggle('light', lightFor(id));
     store.set('era', id === 'modern' ? null : id);
     render();
     // Particles, theme-color meta and anything else that reads tokens listen for this
@@ -84,7 +93,7 @@
           <span class="era-year">${e.year}</span>
         </button>`).join('')}
     </div>
-    <p class="era-foot">Colour schemes and light / dark apply in Modern.</p>`;
+    <p class="era-foot">Every style has a light and a dark version: use the brightness button. Colour schemes apply in Modern.</p>`;
   document.body.appendChild(panel);
 
   const opts = Array.from(panel.querySelectorAll('.era-opt'));

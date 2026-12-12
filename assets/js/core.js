@@ -22,7 +22,9 @@
   /* ---------- Theme (circle reveal via View Transitions) ---------- */
   function setTheme(light) {
     root.classList.toggle('light', light);
-    localStorage.setItem('theme', light ? 'light' : 'dark');
+    // In Nostalgia mode each era remembers its own brightness; Modern keeps 'theme'
+    const era = root.getAttribute('data-era');
+    try { localStorage.setItem(era ? `era-light-${era}` : 'theme', light ? 'light' : 'dark'); } catch (e) { /* private mode */ }
     document.dispatchEvent(new CustomEvent('themechange', { detail: { light } }));
   }
   function toggleTheme(origin) {
