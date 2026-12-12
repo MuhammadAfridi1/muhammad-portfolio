@@ -50,7 +50,7 @@
   panel.hidden = true;
   panel.innerHTML = `
     <header class="mp-head">
-      <div><strong>Soundtrack</strong><span>Optional background music. Nothing plays until you choose.</span></div>
+      <div><strong>Soundtrack</strong></div>
       <button type="button" class="mp-icon-btn mp-close" aria-label="Close player">${ICON.close}</button>
     </header>
     <div class="mp-now">

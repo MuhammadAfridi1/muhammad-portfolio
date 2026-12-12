@@ -38,7 +38,7 @@
 .music-panel[hidden] { display: none; }
 .music-panel svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
-.mp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 2px 2px 0 4px; }
+.mp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 2px 0 4px; }
 .mp-head strong { display: block; font: 600 15px var(--font-display); letter-spacing: -0.01em; }
 .mp-head span { display: block; font-size: 12.5px; color: var(--fg-muted); margin-top: 2px; }
 .mp-icon-btn { width: 34px; height: 34px; border-radius: 10px; border: 0; background: transparent; color: var(--fg-muted); display: grid; place-items: center; cursor: pointer; flex: none; transition: background-color .2s, color .2s; }
@@ -46,7 +46,7 @@
 
 /* Now playing card (matches the reference: icon tile · title · wave · round play) */
 .mp-now {
-  display: grid; grid-template-columns: auto 1fr auto auto; grid-template-areas: "art meta wave play" "note note note note" "prog prog prog prog" "ctrl ctrl ctrl ctrl" "stat stat stat stat";
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "art meta play" "wave wave wave" "note note note" "prog prog prog" "ctrl ctrl ctrl" "stat stat stat";
   align-items: center; column-gap: 12px; row-gap: 10px; padding: 16px;
   border-radius: 16px; border: 1px solid var(--line-strong);
   background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 7%, var(--surface-solid)), var(--surface-solid) 60%);
@@ -55,13 +55,13 @@
 .mp-art svg { width: 22px; height: 22px; }
 .music-panel.is-playing .mp-art { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .mp-meta { grid-area: meta; min-width: 0; }
-.mp-title { display: block; font: 600 17px/1.2 var(--font-display); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.mp-title { display: block; font: 600 17px/1.25 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
 .mp-sub { display: block; font-size: 13px; color: var(--fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mp-note { grid-area: note; margin: 0; font-size: 13.5px; color: var(--fg-muted); }
 
-.mp-wave { grid-area: wave; display: flex; align-items: center; gap: 2px; height: 34px; }
+.mp-wave { grid-area: wave; display: flex; align-items: center; justify-content: center; gap: 4px; height: 32px; }
 .mp-wave i {
-  width: 2.5px; height: 100%; border-radius: 2px; transform-origin: center; will-change: transform;
+  width: 4px; height: 100%; border-radius: 2px; transform-origin: center; will-change: transform;
   background: color-mix(in srgb, var(--accent) 55%, var(--fg-dim)); transform: scaleY(.18); transition: transform .12s linear;
 }
 /* idle silhouette like the reference when paused */
@@ -134,8 +134,8 @@
 }
 @media (max-width: 480px) {
   .music-panel { left: 12px; right: 12px; width: auto; padding: 14px; }
-  .mp-now { grid-template-columns: auto 1fr auto; grid-template-areas: "art meta play" "wave wave wave" "note note note" "prog prog prog" "ctrl ctrl ctrl" "stat stat stat"; padding: 14px; }
-  .mp-wave { justify-content: center; height: 30px; }
+  .mp-now { padding: 14px; }
+  .mp-wave { height: 28px; }
   .mp-volume { width: 80px; }
   .nav-actions { gap: 6px; }
 }
