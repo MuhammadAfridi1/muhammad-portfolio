@@ -15,15 +15,18 @@
     var s = localStorage.getItem('scheme'), d = document.documentElement;
     if (s && /^(ocean|violet|amber)$/.test(s)) d.setAttribute('data-scheme', s);
     if (localStorage.getItem('cvd') === 'on') d.setAttribute('data-cvd', 'on');
+    var e = localStorage.getItem('era');
+    if (e && /^(win98|arcade|y2k|future)$/.test(e)) d.setAttribute('data-era', e);
   })();
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css?v=202612122122">
-<link rel="stylesheet" href="assets/css/music.css?v=202612122122">
-<link rel="stylesheet" href="assets/css/workspace.css?v=202612122122">
+<link rel="stylesheet" href="assets/css/main.css?v=202612122147">
+<link rel="stylesheet" href="assets/css/music.css?v=202612122147">
+<link rel="stylesheet" href="assets/css/workspace.css?v=202612122147">
+<link rel="stylesheet" href="assets/css/eras.css?v=202612122147">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 </head>
 <body class="page-workspace">
@@ -134,11 +137,12 @@
   </div>
 </footer>
 
-<script src="data/documents.js?v=202612122122"></script>
-<script src="assets/js/core.js?v=202612122122"></script>
-<script src="data/music.js?v=202612122122"></script>
-<script src="assets/js/music.js?v=202612122122"></script>
-<script src="assets/js/library.js?v=202612122122"></script>
-<script src="assets/js/workspace.js?v=202612122122"></script>
+<script src="data/documents.js?v=202612122147"></script>
+<script src="assets/js/core.js?v=202612122147"></script>
+<script src="data/music.js?v=202612122147"></script>
+<script src="assets/js/music.js?v=202612122147"></script>
+<script src="assets/js/eras.js?v=202612122147"></script>
+<script src="assets/js/library.js?v=202612122147"></script>
+<script src="assets/js/workspace.js?v=202612122147"></script>
 </body>
 </html>

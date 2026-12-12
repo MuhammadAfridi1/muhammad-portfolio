@@ -122,12 +122,10 @@
       setTimeout(() => { if (!panel.classList.contains('is-open')) panel.hidden = true; }, 220);
       if (focusBack && opener) opener.focus();
     }
-    buttons.forEach((btn) => btn.addEventListener('click', (e) => {
-      e.stopPropagation();
+    buttons.forEach((btn) => btn.addEventListener('click', () => {
       panel.hidden ? open(btn) : close(false);
     }));
     panel.addEventListener('click', (e) => {
-      e.stopPropagation();
       const s = e.target.closest('.ap-scheme');
       if (s) { applyAppearance(s.dataset.scheme, current().cvd); render(); return; }
       if (e.target.closest('#apCvd')) { applyAppearance(current().scheme, !current().cvd); render(); return; }
@@ -143,7 +141,9 @@
       const next = all[(i + all.length) % all.length];
       applyAppearance(next.dataset.scheme, current().cvd); render(); next.focus();
     });
-    document.addEventListener('click', () => close(false));
+    document.addEventListener('click', (e) => {
+      if (!panel.hidden && !panel.contains(e.target) && !buttons.some((b) => b.contains(e.target))) close(false);
+    });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) close(true); });
     syncThemeColor();
   })();
