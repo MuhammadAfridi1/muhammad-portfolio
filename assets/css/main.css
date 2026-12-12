@@ -717,3 +717,30 @@ main { position: relative; z-index: 1; }
 .project-card:hover .art-forge .core-logo { animation-duration: 1.4s; }
 .xp-logo { width: 52px; height: 52px; border-radius: 14px; margin-bottom: 14px; box-shadow: 0 10px 24px -10px rgba(79, 70, 229, .7); }
 .portrait-badge-logo { width: 22px; height: 22px; border-radius: 6px; }
+
+/* ---------- Technology logos ---------- */
+.tech-ico { width: 15px; height: 15px; flex: none; object-fit: contain; }
+.tech-mono { filter: invert(1) brightness(1.1); }
+html.light .tech-mono { filter: none; }
+.tech-dark { background: #fff; border-radius: 4px; padding: 1px; }
+html.light .tech-dark { background: none; padding: 0; }
+.tag-list li.has-ico { display: inline-flex; align-items: center; gap: 6px; padding-left: 7px; }
+.skill-card .tag-list li.has-ico:hover .tech-mono { filter: none; }
+.orbit-chip { display: inline-flex; align-items: center; gap: 7px; }
+.orbit-chip .tech-ico { width: 16px; height: 16px; }
+
+/* ---------- Founder badge: always sized to its content ---------- */
+.portrait-badge { width: max-content; max-width: calc(100vw - 32px); }
+@media (max-width: 980px) {
+  .portrait-badge { font-size: 12px; padding: 6px 12px 6px 6px; gap: 7px; bottom: -18px; }
+  .portrait-badge-logo { width: 20px; height: 20px; }
+  .orbit-chip .tech-ico { width: 13px; height: 13px; }
+  /* keep the right-hand chips inside narrow screens (inline --x is overridden) */
+  .orbit-chip:nth-of-type(2) { --x: 74% !important; }
+  .orbit-chip:nth-of-type(4) { --x: 70% !important; }
+  .orbit-chip:nth-of-type(1) { --x: -6% !important; }
+  .orbit-chip:nth-of-type(3) { --x: -4% !important; }
+}
+@media (max-width: 380px) {
+  .portrait-badge { font-size: 11px; }
+}

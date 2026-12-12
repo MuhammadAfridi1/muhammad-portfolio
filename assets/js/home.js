@@ -13,6 +13,22 @@
   const mailto = (subject) => `mailto:${DATA.profile.email}?subject=${encodeURIComponent(subject)}`;
   const pad = (n) => String(n).padStart(2, '0');
 
+  /* Official technology logos (images/tech, from Devicon and Simple Icons) */
+  const TECH = {
+    'c': 'c', 'c++': 'cplusplus', 'java': 'java', 'python': 'python', 'javascript': 'javascript',
+    'html': 'html', 'css': 'css', 'react': 'react', 'node.js': 'nodejs', 'express': 'express',
+    'mongodb': 'mongodb', 'android': 'android', 'flutter': 'flutter', 'pandas': 'pandas', 'numpy': 'numpy',
+    'matplotlib': 'matplotlib', 'git': 'git', 'github': 'github', 'power bi': 'powerbi',
+    'excel': 'excel', 'ms excel': 'excel', 'ms word': 'word', 'powerpoint': 'powerpoint'
+  };
+  const MONO = new Set(['express', 'github']);
+  const DARK = new Set(['pandas']);
+  const techTag = (name) => {
+    const key = TECH[String(name).toLowerCase()];
+    const icon = key ? `<img class="tech-ico${MONO.has(key) ? ' tech-mono' : ''}${DARK.has(key) ? ' tech-dark' : ''}" src="images/tech/${key}.svg" alt="" width="16" height="16" loading="lazy" decoding="async">` : '';
+    return `<li${key ? ' class="has-ico"' : ''}>${icon}${esc(name)}</li>`;
+  };
+
   /* ================= Intro ================= */
   (function intro() {
     const el = $('#intro');
@@ -305,7 +321,7 @@
     $('#projectModalTitle').textContent = p.title;
     $('#projectModalSummary').textContent = p.summary;
     $('#projectModalHighlights').innerHTML = p.highlights.map((h) => `<li>${esc(h)}</li>`).join('');
-    $('#projectModalStack').innerHTML = p.stack.map((s) => `<li>${esc(s)}</li>`).join('');
+    $('#projectModalStack').innerHTML = p.stack.map(techTag).join('');
     $('#projectModalLinks').innerHTML = (p.links || []).map((l, i) =>
       `<a class="btn ${i === 0 ? 'btn-primary' : 'btn-ghost'}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <span aria-hidden="true">↗</span></a>`).join('');
     projectModal.open();
@@ -325,7 +341,7 @@
           <h3 class="project-title">${esc(p.title)}</h3>
           <p class="project-tagline">${esc(p.tagline)}</p>
           <div class="project-foot">
-            <ul class="tag-list">${p.stack.slice(0, 4).map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+            <ul class="tag-list">${p.stack.slice(0, 4).map(techTag).join('')}</ul>
             <span class="project-open" aria-hidden="true">↗</span>
           </div>
         </div>
@@ -385,7 +401,7 @@
     grid.innerHTML = DATA.skills.map((s, i) => `
       <article class="skill-card reveal" style="--delay:${i * 70}ms">
         <h3>${esc(s.group)} <span>${pad(s.items.length)}</span></h3>
-        <ul class="tag-list">${s.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        <ul class="tag-list">${s.items.map(techTag).join('')}</ul>
       </article>`).join('');
     $$('.skill-card', grid).forEach(spotlight);
   })();
