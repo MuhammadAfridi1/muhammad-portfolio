@@ -1,0 +1,144 @@
+/* =====================================================================
+   music.css — header soundtrack player
+   Uses main.css tokens, so it follows theme, colour scheme and
+   colour-blind mode automatically.
+   ===================================================================== */
+
+/* ---------- Header button ---------- */
+.music-toggle {
+  position: relative; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--line); background: none; color: inherit; cursor: pointer;
+  transition: border-color .25s, color .25s, background-color .25s;
+}
+.music-toggle:hover, .music-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.music-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.music-toggle-icon, .music-eq { grid-area: 1 / 1; display: grid; place-items: center; transition: opacity .25s, transform .3s var(--ease); }
+.music-eq { display: flex; align-items: flex-end; gap: 2px; height: 14px; opacity: 0; transform: scale(.6); }
+.music-eq i { width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; transform: scaleY(.3); }
+.music-toggle.is-playing { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.music-toggle.is-playing .music-toggle-icon { opacity: 0; transform: scale(.6); }
+.music-toggle.is-playing .music-eq { opacity: 1; transform: none; }
+.music-toggle.is-playing .music-eq i { animation: mpEq 1s ease-in-out infinite; }
+.music-eq i:nth-child(2) { animation-delay: -.3s !important; }
+.music-eq i:nth-child(3) { animation-delay: -.6s !important; }
+.music-eq i:nth-child(4) { animation-delay: -.15s !important; }
+@keyframes mpEq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+
+/* ---------- Panel ---------- */
+.music-panel {
+  position: fixed; z-index: 450; top: calc(var(--nav-h) - 4px); right: max(12px, calc((100vw - var(--container)) / 2));
+  width: min(420px, calc(100vw - 24px)); max-height: calc(100svh - var(--nav-h) - 16px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 16px; display: flex; flex-direction: column; gap: 14px;
+  background: var(--surface-solid); color: var(--fg); border: 1px solid var(--line-strong); border-radius: 20px;
+  box-shadow: 0 30px 70px -20px rgba(0,0,0,.55);
+  opacity: 0; transform: translateY(-8px) scale(.98); transform-origin: top right; transition: opacity .2s, transform .25s var(--ease);
+  scrollbar-width: thin;
+}
+.music-panel.is-open { opacity: 1; transform: none; }
+.music-panel[hidden] { display: none; }
+.music-panel svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.mp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 2px 2px 0 4px; }
+.mp-head strong { display: block; font: 600 15px var(--font-display); letter-spacing: -0.01em; }
+.mp-head span { display: block; font-size: 12.5px; color: var(--fg-muted); margin-top: 2px; }
+.mp-icon-btn { width: 34px; height: 34px; border-radius: 10px; border: 0; background: transparent; color: var(--fg-muted); display: grid; place-items: center; cursor: pointer; flex: none; transition: background-color .2s, color .2s; }
+.mp-icon-btn:hover { background: var(--line); color: var(--fg); }
+
+/* Now playing card (matches the reference: icon tile · title · wave · round play) */
+.mp-now {
+  display: grid; grid-template-columns: auto 1fr auto auto; grid-template-areas: "art meta wave play" "note note note note" "prog prog prog prog" "ctrl ctrl ctrl ctrl" "stat stat stat stat";
+  align-items: center; column-gap: 12px; row-gap: 10px; padding: 16px;
+  border-radius: 16px; border: 1px solid var(--line-strong);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 7%, var(--surface-solid)), var(--surface-solid) 60%);
+}
+.mp-art { grid-area: art; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; color: var(--fg-muted); background: color-mix(in srgb, var(--fg) 7%, transparent); border: 1px solid var(--line); transition: color .3s, background-color .3s; }
+.mp-art svg { width: 22px; height: 22px; }
+.music-panel.is-playing .mp-art { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.mp-meta { grid-area: meta; min-width: 0; }
+.mp-title { display: block; font: 600 17px/1.2 var(--font-display); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.mp-sub { display: block; font-size: 13px; color: var(--fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-note { grid-area: note; margin: 0; font-size: 13.5px; color: var(--fg-muted); }
+
+.mp-wave { grid-area: wave; display: flex; align-items: center; gap: 2px; height: 34px; }
+.mp-wave i {
+  width: 2.5px; height: 100%; border-radius: 2px; transform-origin: center; will-change: transform;
+  background: color-mix(in srgb, var(--accent) 55%, var(--fg-dim)); transform: scaleY(.18); transition: transform .12s linear;
+}
+/* idle silhouette like the reference when paused */
+.music-panel:not(.is-playing) .mp-wave i:nth-child(4n+1) { transform: scaleY(.45); }
+.music-panel:not(.is-playing) .mp-wave i:nth-child(4n+2) { transform: scaleY(.8); }
+.music-panel:not(.is-playing) .mp-wave i:nth-child(4n+3) { transform: scaleY(.55); }
+.music-panel.is-playing .mp-wave i { background: var(--accent); transition: none; }
+
+.mp-play {
+  grid-area: play; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--line-strong); background: transparent; color: var(--fg);
+  transition: transform .25s var(--ease-spring), background-color .2s, color .2s, border-color .2s;
+}
+.mp-play:hover { transform: scale(1.06); border-color: var(--accent); color: var(--accent); }
+.music-panel.is-playing .mp-play { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.mp-play svg { width: 18px; height: 18px; }
+
+/* Progress + volume sliders */
+.mp-progress { grid-area: prog; display: flex; align-items: center; gap: 10px; }
+.mp-time { font: 500 11.5px var(--font-mono); color: var(--fg-dim); min-width: 34px; }
+.mp-dur { text-align: right; }
+.mp-controls { grid-area: ctrl; display: flex; align-items: center; gap: 4px; }
+.mp-spacer { flex: 1; }
+.mp-status { grid-area: stat; margin: 0; font-size: 12.5px; color: var(--fg-muted); min-height: 0; }
+.mp-status:empty { display: none; }
+.mp-seek, .mp-volume {
+  -webkit-appearance: none; appearance: none; height: 4px; border-radius: 999px; cursor: pointer; margin: 0;
+  background: linear-gradient(90deg, var(--accent) var(--p, 0%), var(--line-strong) var(--p, 0%));
+}
+.mp-seek { flex: 1; }
+.mp-volume { width: 92px; }
+.mp-seek::-webkit-slider-thumb, .mp-volume::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--fg); border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.mp-seek::-moz-range-thumb, .mp-volume::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--fg); border: 0; }
+.mp-seek:focus-visible, .mp-volume:focus-visible, .mp-play:focus-visible, .mp-icon-btn:focus-visible, .mp-track:focus-visible, .music-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Track list (matches the reference rows: title | artist · mood · action) */
+.mp-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.mp-list li + li { border-top: 1px solid var(--line); }
+.mp-track {
+  width: 100%; display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 12px; padding: 11px 8px;
+  border: 0; border-radius: 12px; background: transparent; color: var(--fg); text-align: left; cursor: pointer; font: inherit;
+  transition: background-color .2s;
+}
+.mp-track:hover { background: color-mix(in srgb, var(--fg) 5%, transparent); }
+.mp-track-num { position: relative; display: grid; place-items: center; height: 20px; }
+.mp-n { font: 500 12px var(--font-mono); color: var(--fg-dim); }
+.mp-mini-eq { position: absolute; display: none; align-items: flex-end; gap: 2px; height: 13px; }
+.mp-mini-eq i { width: 3px; height: 100%; border-radius: 2px; background: var(--accent); transform-origin: bottom; animation: mpEq .9s ease-in-out infinite; }
+.mp-mini-eq i:nth-child(2) { animation-delay: -.35s; }
+.mp-mini-eq i:nth-child(3) { animation-delay: -.6s; }
+.mp-track.is-playing .mp-n { visibility: hidden; }
+.mp-track.is-playing .mp-mini-eq { display: flex; }
+.mp-track-text { min-width: 0; }
+.mp-track-text strong { display: block; font: 600 14px var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-dash { color: var(--fg-dim); font-weight: 400; }
+.mp-track-text > span { display: block; font-size: 12.5px; color: var(--fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-track.is-current .mp-track-text strong { color: var(--accent); }
+.mp-track-play { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--fg-muted); transition: border-color .2s, color .2s, background-color .2s; }
+.mp-track-play svg { width: 13px; height: 13px; }
+.mp-track:hover .mp-track-play, .mp-track.is-current .mp-track-play { border-color: var(--accent); color: var(--accent); }
+.mp-track.is-playing .mp-track-play { background: var(--accent); color: var(--accent-ink); }
+
+.mp-credit { margin: 0; text-align: center; font-size: 11.5px; }
+.mp-credit a { color: var(--fg-dim); text-decoration: underline; text-underline-offset: 2px; }
+.mp-credit a:hover { color: var(--fg); }
+
+/* ---------- Phones ---------- */
+@media (max-width: 980px) {
+  .music-panel { right: 12px; }
+}
+@media (max-width: 480px) {
+  .music-panel { left: 12px; right: 12px; width: auto; padding: 14px; }
+  .mp-now { grid-template-columns: auto 1fr auto; grid-template-areas: "art meta play" "wave wave wave" "note note note" "prog prog prog" "ctrl ctrl ctrl" "stat stat stat"; padding: 14px; }
+  .mp-wave { justify-content: center; height: 30px; }
+  .mp-volume { width: 80px; }
+  .nav-actions { gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-toggle.is-playing .music-eq i, .mp-mini-eq i { animation: none; transform: scaleY(.7); }
+}
