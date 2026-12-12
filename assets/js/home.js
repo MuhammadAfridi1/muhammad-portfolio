@@ -327,6 +327,7 @@
     projectModal.open();
     history.replaceState(null, '', `#project-${p.id}`);
   }
+  window.Portfolio = Object.assign(window.Portfolio || {}, { openProject });
   if ($('#projectModal')) $$('[data-close]', $('#projectModal')).forEach((b) => b.addEventListener('click', () => history.replaceState(null, '', '#projects')));
 
   (function projects() {
