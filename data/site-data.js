@@ -230,6 +230,31 @@ window.SITE_DATA = {
   ],
 
   /* ---------------------------------------------------------------
+     LOGO RIBBON — places worked at, studied at or learned from.
+     Shown as a scrolling, greyscale ribbon above the footer.
+     tone : 'mono'  → drawn as a single-colour silhouette (wordmarks, icons)
+            'color' → kept as a greyscale image (multi-colour logos)
+     size : optional height multiplier (1 = default)
+     --------------------------------------------------------------- */
+  orgs: [
+    { name: 'SAMUFORGE',                   role: 'Founded',  logo: 'images/samuforge-logo.svg',          tone: 'color', size: 1.05 },
+    { name: 'Barki College System',        role: 'Taught',   logo: 'images/barki-logo.svg',              tone: 'color', size: 1.35 },
+    { name: 'University of the People',    role: 'Studying', logo: 'images/uopeople.webp',               tone: 'mono',  size: 1.15 },
+    { name: 'Coursera',                    role: 'Learned',  logo: 'images/orgs/coursera.svg',           tone: 'mono',  size: 0.85 },
+    { name: 'edX',                         role: 'Learned',  logo: 'images/orgs/edx.svg',                tone: 'mono',  size: 0.95 },
+    { name: 'Google',                      role: 'Certified', logo: 'images/orgs/google.svg',            tone: 'mono',  size: 0.85 },
+    { name: 'IBM',                         role: 'Certified', logo: 'images/orgs/ibm.svg',               tone: 'mono',  size: 1.15 },
+    { name: 'Microsoft',                   role: 'Certified', logo: 'images/orgs/microsoft.svg',         tone: 'mono',  size: 0.8 },
+    { name: 'LinkedIn Learning',           role: 'Certified', logo: 'images/orgs/linkedin.svg',          tone: 'mono',  size: 0.8 },
+    { name: 'World Health Organization',   role: 'Certified', logo: 'images/orgs/worldhealthorganization.svg', tone: 'mono', size: 0.95 },
+    { name: 'Duke University',             role: 'Certified', logo: 'images/orgs/duke.svg',              tone: 'mono',  size: 1 },
+    { name: 'University of Michigan',      role: 'Certified', logo: 'images/orgs/michigan.svg',          tone: 'mono',  size: 1 },
+    { name: 'University of Pennsylvania',  role: 'Certified', logo: 'images/orgs/penn.svg',              tone: 'mono',  size: 1 },
+    { name: 'UC San Diego',                role: 'Certified', logo: 'images/orgs/ucsd.svg',              tone: 'mono',  size: 0.9 },
+    { name: 'UC Irvine',                   role: 'Certified', logo: 'images/orgs/uci.svg',               tone: 'mono',  size: 0.85 }
+  ],
+
+  /* ---------------------------------------------------------------
      CERTIFICATIONS — put the image in /images and add a line here
      --------------------------------------------------------------- */
   certifications: [

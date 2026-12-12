@@ -555,6 +555,20 @@
     }
   })();
 
+  /* ================= Logo ribbon (worked / studied / learned) ================= */
+  (function orgRibbon() {
+    const track = $('#orgTrack');
+    if (!track || !DATA.orgs || !DATA.orgs.length) { const s = track && track.closest('.org-ribbon'); if (s) s.remove(); return; }
+    const item = (o, hidden) => `
+      <li class="org-item"${hidden ? ' aria-hidden="true"' : ''} title="${esc(o.name)} · ${esc(o.role)}">
+        <img class="org-logo is-${o.tone === 'color' ? 'color' : 'mono'}" src="${esc(o.logo)}" alt="${hidden ? '' : esc(`${o.name} (${o.role})`)}"
+             style="--s:${Number(o.size) || 1}" fetchpriority="low" decoding="async">
+      </li>`;
+    // Two copies make the loop seamless; the copy is hidden from assistive tech
+    track.innerHTML = DATA.orgs.map((o) => item(o, false)).join('') + DATA.orgs.map((o) => item(o, true)).join('');
+    if (reduceMotion) track.classList.add('is-static');
+  })();
+
   /* ================= Command palette (Ctrl / Cmd + K) ================= */
   (function palette() {
     const el = $('#palette');
