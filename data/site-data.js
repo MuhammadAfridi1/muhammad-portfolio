@@ -33,7 +33,7 @@ window.SITE_DATA = {
 
   stats: [
     { value: 5,  suffix: '',  label: 'Projects shipped' },
-    { value: 15, suffix: '',  label: 'Certifications' },
+    { value: 16, suffix: '',  label: 'Certifications' },
     { value: 4,  suffix: '',  label: 'Languages spoken' },
     { value: 1,  suffix: '',  label: 'Startup founded' }
   ],
@@ -259,6 +259,7 @@ window.SITE_DATA = {
      --------------------------------------------------------------- */
   certifications: [
     { title: 'FUTURES: Android Programming', issuer: 'UC San Diego Extended Studies', category: 'Programming', img: 'images/Android-Programming.webp' },
+    { title: 'CS50x: Introduction to Computer Science', issuer: 'Harvard University', category: 'Programming', img: 'images/CS50x.webp' },
     { title: 'Programming for Everybody', issuer: 'University of Michigan', category: 'Programming', img: 'images/ProgrammingforEverybody.webp' },
     { title: 'Create Your First Python Program', issuer: 'Microsoft', category: 'Programming', img: 'images/FirstPython.webp' },
     { title: 'GitHub Foundations', issuer: 'Microsoft', category: 'Programming', img: 'images/Github.webp' },
