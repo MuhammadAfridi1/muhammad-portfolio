@@ -22,7 +22,7 @@
 
 <script>
   /* Apply saved theme before paint to avoid a flash */
-  if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+  if (localStorage.getItem('theme') !== 'dark') document.documentElement.classList.add('light');
   (function () {
     var s = localStorage.getItem('scheme'), d = document.documentElement;
     if (s && /^(ocean|violet|amber)$/.test(s)) d.setAttribute('data-scheme', s);
@@ -39,10 +39,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css?v=202612140800">
-<link rel="stylesheet" href="assets/css/music.css?v=202612140800">
-<link rel="stylesheet" href="assets/css/assistant.css?v=202612140800">
-<link rel="stylesheet" href="assets/css/eras.css?v=202612140800">
+<link rel="stylesheet" href="assets/css/main.css?v=202612142141">
+<link rel="stylesheet" href="assets/css/music.css?v=202612142141">
+<link rel="stylesheet" href="assets/css/assistant.css?v=202612142141">
+<link rel="stylesheet" href="assets/css/eras.css?v=202612142141">
 
 <script type="application/ld+json">
 {
@@ -128,12 +128,12 @@
 
     <div class="hero-inner">
       <div class="hero-copy">
-        <p class="status-pill reveal">
+        <a class="status-pill reveal" href="https://samuforge.com" target="_blank" rel="noopener" aria-label="Visit SAMUFORGE (opens in a new tab)">
           <span class="status-dot"></span>
           <span data-bind="status"></span>
           <span class="status-sep">·</span>
           <span id="liveClock">--:--</span> PKT
-        </p>
+        </a>
 
         <h1 class="hero-name reveal" id="heroName" aria-label="Muhammad Saad Afridi">
           <span class="hero-name-line">Muhammad</span>
@@ -355,15 +355,15 @@
   </div>
 </div>
 
-<script src="data/site-data.js?v=202612140800"></script>
-<script src="data/documents.js?v=202612140800"></script>
-<script src="assets/js/core.js?v=202612140800"></script>
-<script src="assets/js/clickfx.js?v=202612140800"></script>
-<script src="data/music.js?v=202612140800"></script>
-<script src="assets/js/music.js?v=202612140800"></script>
-<script src="assets/js/eras.js?v=202612140800"></script>
-<script src="assets/js/library.js?v=202612140800"></script>
-<script src="assets/js/home.js?v=202612140800"></script>
-<script src="assets/js/assistant.js?v=202612140800"></script>
+<script src="data/site-data.js?v=202612142141"></script>
+<script src="data/documents.js?v=202612142141"></script>
+<script src="assets/js/core.js?v=202612142141"></script>
+<script src="assets/js/clickfx.js?v=202612142141"></script>
+<script src="data/music.js?v=202612142141"></script>
+<script src="assets/js/music.js?v=202612142141"></script>
+<script src="assets/js/eras.js?v=202612142141"></script>
+<script src="assets/js/library.js?v=202612142141"></script>
+<script src="assets/js/home.js?v=202612142141"></script>
+<script src="assets/js/assistant.js?v=202612142141"></script>
 </body>
 </html>

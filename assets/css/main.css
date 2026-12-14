@@ -287,7 +287,10 @@ body.menu-open { overflow: hidden; }
   display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 10px; border-radius: 999px;
   border: 1px solid var(--line); background: var(--surface); backdrop-filter: blur(8px);
   font: 500 12px var(--font-mono); color: var(--fg-muted); margin-bottom: 28px;
+  text-decoration: none;
 }
+a.status-pill:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--fg); }
+a.status-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 60%, transparent); animation: ping 2s infinite; }
 @keyframes ping { 70% { box-shadow: 0 0 0 9px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 .status-sep { opacity: .4; }

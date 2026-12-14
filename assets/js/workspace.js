@@ -234,7 +234,7 @@
       $('#emptyMessage').hidden = false;
       $('#emptyTitle').textContent = 'The library is being stocked';
       $('#emptyText').innerHTML = source === 'github'
-        ? 'New documents will appear here soon. (Owner: upload PDFs into the <code>pdfs/</code> folder and they show up automatically.)'
+        ? 'New documents will appear here soon.'
         : 'Documents could not be listed right now. Please try again in a moment.';
     }
 

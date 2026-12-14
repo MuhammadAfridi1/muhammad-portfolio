@@ -17,7 +17,11 @@
 
   /* Shared pointer state, smoothed in one rAF loop */
   const pointer = { x: innerWidth / 2, y: innerHeight / 2, sx: innerWidth / 2, sy: innerHeight / 2, active: false };
-  addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; }, { passive: true });
+  let moveCursor = null;
+  addEventListener('pointermove', (e) => {
+    pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
+    if (moveCursor) moveCursor(e.clientX, e.clientY);
+  }, { passive: true });
 
   /* ---------- Theme (circle reveal via View Transitions) ---------- */
   function setTheme(light) {
@@ -158,6 +162,11 @@
   const ambient = $('.ambient');
   if (cursor && finePointer && !reduceMotion) {
     root.classList.add('has-cursor');
+    moveCursor = (x, y) => {
+      const t = `translate3d(${x}px, ${y}px, 0)`;
+      dot.style.transform = t;
+      ring.style.transform = t;
+    };
     document.addEventListener('pointerover', (e) => {
       const labelled = e.target.closest('[data-cursor]');
       const interactive = e.target.closest('a, button, [role="button"], input, label, .chip');
@@ -171,16 +180,9 @@
     document.addEventListener('pointerenter', () => { cursor.style.opacity = '1'; });
   }
 
-  let ringX = pointer.x, ringY = pointer.y;
   function frame() {
     pointer.sx = lerp(pointer.sx, pointer.x, 0.08);
     pointer.sy = lerp(pointer.sy, pointer.y, 0.08);
-    if (root.classList.contains('has-cursor')) {
-      ringX = lerp(ringX, pointer.x, 0.2);
-      ringY = lerp(ringY, pointer.y, 0.2);
-      dot.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0)`;
-      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
-    }
     if (ambient && pointer.active) ambient.style.transform = `translate3d(${pointer.sx}px, ${pointer.sy}px, 0)`;
     requestAnimationFrame(frame);
   }
