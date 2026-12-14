@@ -639,7 +639,6 @@ html:not([data-weather="rain"]) .buddy, html:not([data-weather="rain"]) .buddy-u
 .service span { font-size: .8rem; font-weight: 600; color: var(--primary); }
 .service .num { font-family: var(--font-mono); font-size: .74rem; color: var(--lav); }
 
-.platforms { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .8rem; max-width: 860px; margin: 1.6rem auto 0; }
 .workspace-card { margin-top: .2rem; }
 .workspace-card .info-icon { background: var(--grad); color: #fff; }
 

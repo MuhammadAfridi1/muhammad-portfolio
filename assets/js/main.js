@@ -422,9 +422,6 @@
       ])
     );
   });
-  PLATFORMS.forEach((p) =>
-    $("#platforms").append(el("div", { class: "info-card reveal" }, [el("img", { src: p.logo, alt: "" }), el("div", {}, [el("h4", { text: "Learning on " + p.name }), el("p", { text: p.text })])]))
-  );
   ORGS.forEach((o) => $("#partnerStrip").append(el("img", { src: o.logo, alt: o.name, title: o.name, loading: "lazy" })));
 
   /* ---------- Contact ---------- */

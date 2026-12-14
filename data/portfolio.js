@@ -255,10 +255,6 @@ const SERVICES = [
   { title: "Data Cleaning", text: "Messy datasets made usable: duplicates and inconsistencies removed." },
 ];
 
-const PLATFORMS = [
-  { name: "Coursera", text: "Programming, data science and human physiology", logo: "images/Coursera.webp" },
-  { name: "edX", text: "Courses from institutions including Harvard and MIT", logo: "images/edx.webp" },
-];
 
 /* Logos shown in the strip under the certificates */
 const ORGS = [
