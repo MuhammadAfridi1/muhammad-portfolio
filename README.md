@@ -7,19 +7,21 @@ Static site (HTML, CSS and vanilla JS) with no build step and no database. Hoste
 ## Structure
 
 ```
-index.html            Home page (sections are rendered from data/site-data.js)
+index.html            Home page (sections are rendered from data/portfolio.js)
 research.html         Workspace: document library
 data/
-  site-data.js        ← edit content here: projects, experience, skills, certificates…
+  portfolio.js        ← edit content here: profile, projects, experience, skills, certificates…
   documents.js        Workspace settings + optional titles/categories for documents
 assets/
-  css/main.css        Design system + home page
-  css/workspace.css   Workspace page
-  js/core.js          Shared: theme, cursor, magnetic buttons, nav, reveal, modals
-  js/home.js          Home page: particles, projects, certificates, command menu
+  css/style.css       All styles, colour palettes and light/dark themes
+  js/main.js          Home page: theme, palettes, sections, physics skills, modals, assistant
+  js/weather.js       Weather effects (rain, sun, snow, leaves)
+  js/buddy.js         The rain buddy who needs an umbrella
   js/library.js       Lists /pdfs from GitHub (no database)
-  js/workspace.js     Workspace page: search, filters, PDF previews, viewer
+  js/workspace.js     Workspace page: search, categories, viewer
+  js/vendor/          Matter.js (physics)
 images/               Photos, logos, certificates
+certificates/         Certificate PDFs
 pdfs/                 Workspace documents (drop PDFs here)
 CNAME                 Custom domain for GitHub Pages
 ```
@@ -30,9 +32,9 @@ CNAME                 Custom domain for GitHub Pages
 |-------------------------|---------|
 | Add a PDF to Workspace  | Upload it to `pdfs/` (sub-folder = category). Done. |
 | Rename a PDF's title    | Add `{ file: 'pdfs/x.pdf', title: '…' }` in `data/documents.js` |
-| Add a project           | Copy a block in `projects` in `data/site-data.js` |
-| Add a certificate       | Put the image in `images/`, add a line to `certifications` |
-| Add a job / role        | Add an entry to `experience` |
+| Add a project           | Copy a block in `PROJECTS` in `data/portfolio.js` |
+| Add a certificate       | Put the image in `images/`, add a line to `CERTIFICATES` |
+| Add a job / role        | Add an entry to `TIMELINE` |
 | Change the photo        | Replace `images/profile.webp` |
 
-Keyboard: <kbd>Ctrl</kbd>+<kbd>K</kbd> opens the command menu, and <kbd>/</kbd> focuses search on the Workspace page.
+Keyboard: <kbd>/</kbd> focuses search on the Workspace page.

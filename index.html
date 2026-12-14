@@ -1,368 +1,322 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" data-theme="light" data-palette="teal">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muhammad Saad Afridi | Developer & Founder of SAMUFORGE</title>
-<meta name="description" content="Portfolio of Muhammad Saad Afridi: Computer Science student at University of the People, software developer and founder of SAMUFORGE. Projects in Java, MERN, Python and data analysis.">
-<meta name="author" content="Muhammad Saad Afridi">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#030909">
-<link rel="canonical" href="https://muhammadsaadafridi.me/">
-
-<link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-
-<meta property="og:title" content="Muhammad Saad Afridi | Developer & Founder of SAMUFORGE">
-<meta property="og:description" content="Software developer, Computer Science student and founder of SAMUFORGE.">
-<meta property="og:image" content="https://muhammadsaadafridi.me/images/OpenGraph.png">
-<meta property="og:url" content="https://muhammadsaadafridi.me/">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-
-<script>
-  /* Apply saved theme before paint to avoid a flash */
-  if (localStorage.getItem('theme') !== 'dark') document.documentElement.classList.add('light');
-  (function () {
-    var s = localStorage.getItem('scheme'), d = document.documentElement;
-    if (s && /^(ocean|violet|amber)$/.test(s)) d.setAttribute('data-scheme', s);
-    if (localStorage.getItem('cvd') === 'on') d.setAttribute('data-cvd', 'on');
-    var e = localStorage.getItem('era');
-    if (e && /^(win98|arcade|y2k|future)$/.test(e)) {
-      d.setAttribute('data-era', e);
-      var m = localStorage.getItem('era-light-' + e);
-      d.classList.toggle('light', m ? m === 'light' : (e === 'win98' || e === 'y2k'));
-    }
-  })();
-</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css?v=202612142152">
-<link rel="stylesheet" href="assets/css/music.css?v=202612142152">
-<link rel="stylesheet" href="assets/css/assistant.css?v=202612142152">
-<link rel="stylesheet" href="assets/css/eras.css?v=202612142152">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Muhammad Saad Afridi",
-  "jobTitle": "Software Developer, Founder of SAMUFORGE",
-  "url": "https://muhammadsaadafridi.me/",
-  "image": "https://muhammadsaadafridi.me/images/profile.webp",
-  "worksFor": { "@type": "Organization", "name": "SAMUFORGE", "url": "https://samuforge.com" },
-  "alumniOf": [
-    { "@type": "CollegeOrUniversity", "name": "University of the People" },
-    { "@type": "HighSchool", "name": "Govt Higher Secondary School, Sama Badaber" }
-  ],
-  "sameAs": ["https://github.com/MuhammadAfridi1", "https://www.instagram.com/mafridi_01/", "https://samuforge.com"]
-}
-</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Saad Afridi · Founder of SAMUFORGE · Software Developer</title>
+  <meta name="description" content="Muhammad Saad Afridi: founder of SAMUFORGE and Computer Science student at the University of the People. Full-stack MERN, Android and data analysis." />
+  <meta name="theme-color" content="#f8fbfb" />
+  <link rel="canonical" href="https://muhammadsaadafridi.me/" />
+  <meta property="og:title" content="Muhammad Saad Afridi · Founder of SAMUFORGE" />
+  <meta property="og:description" content="Software developer and founder of SAMUFORGE. Full-stack MERN, Android apps and data analysis." />
+  <meta property="og:image" content="https://muhammadsaadafridi.me/images/OpenGraph.png" />
+  <meta property="og:url" content="https://muhammadsaadafridi.me/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="images/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=1" />
+  <script>
+    // Apply the saved colour theme before the page paints, so it never flashes.
+    try {
+      var p = JSON.parse(localStorage.getItem("ma_palette")), t = JSON.parse(localStorage.getItem("ma_theme"));
+      if (p) document.documentElement.dataset.palette = p;
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
 </head>
-<body class="page-home">
+<body>
+  <canvas id="weatherFx" aria-hidden="true" hidden></canvas>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
-<a href="#main" class="skip-link">Skip to content</a>
-
-<!-- Intro -->
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-inner">
-    <p class="intro-word" id="introWord">Muhammad Saad Afridi</p>
-    <div class="intro-meta"><span>Loading portfolio</span><span id="introCount">0</span></div>
-    <div class="intro-bar"><span id="introBar"></span></div>
-  </div>
-</div>
-
-<!-- Living layer: cursor + scroll progress + ambient glow -->
-<div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"><span class="cursor-label"></span></div></div>
-<div class="scroll-progress" aria-hidden="true"><span></span></div>
-<div class="ambient" aria-hidden="true"></div>
-
-<!-- Header -->
-<header class="site-header" id="siteHeader">
-  <nav class="nav" aria-label="Primary">
-    <a href="#home" class="nav-brand" data-magnetic><span class="nav-brand-mark">MA</span><span>AFRIDI</span></a>
-    <ul class="nav-links">
-      <li><a href="#about" data-nav="about">About</a></li>
-      <li><a href="#experience" data-nav="experience">Experience</a></li>
-      <li><a href="#projects" data-nav="projects">Projects</a></li>
-      <li><a href="#skills" data-nav="skills">Skills</a></li>
-      <li><a href="#certifications" data-nav="certifications">Certifications</a></li>
-      <li><a href="research.html">Workspace</a></li>
-    </ul>
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav-logo" aria-label="Muhammad Saad Afridi, home"><span class="mono">&lt;MA/&gt;</span> Muhammad Afridi</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="research.html">Workspace</a>
+      <a href="#contact">Contact</a>
+    </nav>
     <div class="nav-actions">
-      <button class="kbd-btn" type="button" id="paletteOpen" aria-label="Open command menu"><kbd>Ctrl</kbd><kbd>K</kbd></button>
-      <button class="appearance-toggle" type="button" aria-label="Colour scheme and accessibility" aria-haspopup="dialog" aria-expanded="false">
-        <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.2" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>
-      </button>
-      <button class="theme-toggle" type="button" aria-label="Toggle colour theme">
-        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
-        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
-      </button>
-      <a href="#contact" class="nav-cta" data-magnetic>Let's Talk <span aria-hidden="true">→</span></a>
-    </div>
-    <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
-  </nav>
-</header>
-
-<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-  <nav class="mobile-menu-links" aria-label="Mobile">
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#certifications">Certifications</a>
-    <a href="research.html">Workspace</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</div>
-
-<main id="main">
-
-  <!-- ============ HERO ============ -->
-  <section id="home" class="hero">
-    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
-    <div class="hero-grid" aria-hidden="true"></div>
-
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <a class="status-pill reveal" href="https://samuforge.com" target="_blank" rel="noopener" aria-label="Founder at SAMUFORGE (opens samuforge.com in a new tab)">
-          <img class="status-logo" src="images/samuforge-logo.svg" alt="" width="22" height="22">
-          <span>Founder at <strong>SAMUFORGE</strong></span>
-          <svg class="status-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-
-        <h1 class="hero-name reveal" id="heroName" aria-label="Muhammad Saad Afridi">
-          <span class="hero-name-line">Muhammad</span>
-          <span class="hero-name-line">Saad <em>Afridi</em></span>
-        </h1>
-
-        <p class="hero-role reveal"><span class="hero-role-prefix">&gt;</span> <span id="roleText">Software Developer</span><span class="caret" aria-hidden="true"></span></p>
-
-        <p class="hero-text reveal">Computer Science student at UoPeople and founder of <a href="https://samuforge.com" target="_blank" rel="noopener" class="link-underline">SAMUFORGE</a>. I build full-stack web apps, Android apps and data tools that solve real problems for real people.</p>
-
-        <div class="hero-actions reveal">
-          <a href="#projects" class="btn btn-primary" data-magnetic>See my work <span aria-hidden="true">→</span></a>
-          <a href="#contact" class="btn btn-ghost" data-magnetic>Get in touch</a>
+      <div class="palette">
+        <button class="icon-btn" id="paletteBtn" aria-label="Choose colour theme" title="Colour theme" aria-haspopup="true" aria-expanded="false"><span class="swatch"></span></button>
+        <div class="palette-menu" id="paletteMenu" role="menu" aria-label="Colour themes">
+          <button role="menuitemradio" data-pick="teal"><span class="swatch teal"></span>Teal</button>
+          <button role="menuitemradio" data-pick="ocean"><span class="swatch ocean"></span>Ocean</button>
+          <button role="menuitemradio" data-pick="violet"><span class="swatch violet"></span>Violet</button>
+          <button role="menuitemradio" data-pick="amber"><span class="swatch amber"></span>Amber</button>
         </div>
+      </div>
+      <div class="palette" id="weatherWrap">
+        <button class="icon-btn" id="weatherBtn" aria-label="Weather effect" title="Weather effect" aria-haspopup="true" aria-expanded="false"></button>
+        <div class="palette-menu" id="weatherMenu" role="menu" aria-label="Weather effects">
+          <button role="menuitemradio" data-weather="off">Off</button>
+          <button role="menuitemradio" data-weather="rain">Rain</button>
+          <button role="menuitemradio" data-weather="sun">Sunny</button>
+          <button role="menuitemradio" data-weather="snow">Winter</button>
+          <button role="menuitemradio" data-weather="leaves">Autumn</button>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+      <a href="#contact" class="btn btn-small btn-primary nav-cv">Let’s talk</a>
+      <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
 
-        <dl class="hero-stats reveal" id="heroStats"></dl>
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-text reveal">
+        <a class="company-pill" href="https://samuforge.com" target="_blank" rel="noopener">
+          <img src="images/samuforge-logo.svg" alt="" />
+          <span>Founder at <strong>SAMUFORGE</strong></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <h1>Muhammad Saad <em>Afridi</em></h1>
+        <p class="typed-line"><span id="typed">Software Developer</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="hero-sub">Computer Science student at UoPeople and founder of SAMUFORGE. I build full-stack web apps, Android apps and data tools that solve real problems for real people.</p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">View projects</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+        <ul class="hero-facts">
+          <li><img src="images/uopeople.webp" alt="" style="width:auto;height:18px" />BS Computer Science, UoPeople</li>
+          <li><span class="pulse"></span>Open to opportunities &amp; collaborations</li>
+        </ul>
       </div>
 
       <div class="hero-visual reveal">
-        <div class="portrait" id="portrait" data-cursor="Hello!">
-          <div class="portrait-ring" aria-hidden="true"></div>
-          <div class="portrait-card">
-            <img src="images/profile.webp" alt="Portrait of Muhammad Saad Afridi" width="900" height="1328" fetchpriority="high">
-            <div class="portrait-glare" aria-hidden="true"></div>
+        <div class="photo-wrap">
+          <div class="photo-frame">
+            <img src="images/profile.webp" alt="Portrait of Muhammad Saad Afridi" />
           </div>
-          <span class="orbit-chip" style="--d:0.9; --x:-14%; --y:14%"><img class="tech-ico" src="images/tech/java.svg" alt="" width="16" height="16">Java</span>
-          <span class="orbit-chip" style="--d:1.4; --x:88%; --y:22%"><img class="tech-ico" src="images/tech/react.svg" alt="" width="16" height="16">React</span>
-          <span class="orbit-chip" style="--d:1.1; --x:-10%; --y:70%"><img class="tech-ico" src="images/tech/python.svg" alt="" width="16" height="16">Python</span>
-          <span class="orbit-chip" style="--d:1.6; --x:84%; --y:78%"><img class="tech-ico" src="images/tech/nodejs.svg" alt="" width="16" height="16">Node.js</span>
-          <span class="portrait-badge" style="--d:0.6">
-            <img class="portrait-badge-logo" src="images/samuforge-logo.svg" alt="">Founder @ SAMUFORGE
-          </span>
+          <div class="cred-card c1">
+            <span class="mono-mark" aria-hidden="true">CS50</span>
+            <div><strong>CS50x certified</strong><span>Harvard University</span></div>
+          </div>
+          <div class="cred-card c2">
+            <img src="images/samuforge-logo.svg" alt="" />
+            <div><strong>Founder &amp; CEO</strong><span>SAMUFORGE</span></div>
+          </div>
+          <div class="cred-card c3">
+            <img src="images/marks/microsoft.svg" alt="" />
+            <div><strong>Microsoft certified</strong><span>GitHub · Power BI</span></div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track" id="marqueeTrack">
-        <span>Full-Stack Development</span><span>MERN</span><span>Java</span><span>Android</span><span>Python</span><span>Data Analysis</span><span>Power BI</span><span>SAMUFORGE</span>
+    <!-- Stats -->
+    <section class="stats" id="stats" aria-label="Highlights"></section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <span class="kicker">About</span>
+        <h2>A developer who likes <em>building things that matter</em></h2>
       </div>
-    </div>
-
-    <a href="#about" class="scroll-hint" aria-label="Scroll to About"><span></span></a>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section id="about" class="section">
-    <header class="section-head">
-      <p class="section-label reveal"><span>01</span> About</p>
-      <h2 class="section-title split">A developer who likes building things that <em>matter</em>.</h2>
-    </header>
-
-    <div class="about-grid">
-      <div class="about-body reveal">
-        <p>I was born in 2005 in Peshawar, Pakistan, and I'm proud to belong to the Afridi clan of Khyber Pakhtunkhwa. Computer science has been a driving force in my life for as long as I can remember.</p>
-        <p>I finished higher secondary school at Govt Higher Secondary School, Sama Badaber, with 90% marks, and I'm now studying for a bachelor's in Computer Science at the University of the People, Pasadena.</p>
-        <p>Alongside my degree I founded <strong>SAMUFORGE</strong>, a small software studio that builds apps, websites and data solutions. I've also completed a range of online courses (see Certifications), I speak English, Urdu and Pashto fluently, and my German is at upper-intermediate level.</p>
-        <p>Outside academics I've volunteered as a tutor and played in football tournaments.</p>
+      <div class="about-grid">
+        <div class="about-text reveal" id="aboutText"></div>
+        <div class="info-cards reveal">
+          <a class="info-card" href="https://samuforge.com" target="_blank" rel="noopener">
+            <img src="images/samuforge-logo.svg" alt="" />
+            <div><h4>Company</h4><p>Founder &amp; CEO, SAMUFORGE</p></div>
+          </a>
+          <div class="info-card">
+            <img src="images/uopeople.webp" alt="" />
+            <div><h4>Education</h4><p>BS Computer Science, UoPeople · 2024–Present</p></div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <div><h4>Location &amp; local time</h4><p>Peshawar, Pakistan · <span id="localTime">--:--</span></p></div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <div><h4>Languages</h4><p>English · Urdu · Pashto · German</p></div>
+          </div>
+          <a class="info-card workspace-card" href="research.html">
+            <span class="info-icon"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h6M9 16h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div><h4>Workspace</h4><p>My document library: notes, research and class material ↗</p></div>
+          </a>
+          <div class="code-window" aria-label="Profile summary written as code">
+            <div class="code-bar"><i></i><i></i><i></i><span>muhammad.js</span></div>
+<pre><span class="k">const</span> muhammad = {
+  <span class="p">role</span>: <span class="s">"Founder &amp; CEO @ SAMUFORGE"</span>,
+  <span class="p">studies</span>: <span class="s">"BS Computer Science, UoPeople"</span>,
+  <span class="p">builds</span>: [<span class="s">"MERN apps"</span>, <span class="s">"Android"</span>, <span class="s">"Data"</span>],
+  <span class="p">openTo</span>: [<span class="s">"opportunities"</span>, <span class="s">"collaborations"</span>],
+};
+<span class="c">// engineering ideas into reality</span></pre>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <dl class="about-info reveal">
-        <div><dt>Location</dt><dd>Peshawar, Pakistan</dd></div>
-        <div><dt>Education</dt><dd>BS Computer Science, UoPeople</dd></div>
-        <div><dt>Company</dt><dd><a href="https://samuforge.com" target="_blank" rel="noopener" class="link-underline">SAMUFORGE</a></dd></div>
-        <div><dt>Languages</dt><dd>English, Urdu, Pashto, German</dd></div>
-        <div><dt>Focus</dt><dd>Full-Stack · Mobile · Data</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- ============ EXPERIENCE ============ -->
-  <section id="experience" class="section">
-    <header class="section-head">
-      <p class="section-label reveal"><span>02</span> Experience</p>
-      <h2 class="section-title split">Where I've been <em>building</em>.</h2>
-    </header>
-    <ol class="xp" id="experienceList"></ol>
-  </section>
-
-  <!-- ============ PROJECTS ============ -->
-  <section id="projects" class="section">
-    <header class="section-head section-head-row">
-      <div>
-        <p class="section-label reveal"><span>03</span> Selected work</p>
-        <h2 class="section-title split">Projects with a <em>pulse</em>.</h2>
+    <!-- Experience -->
+    <section class="section alt" id="experience">
+      <div class="section-head reveal">
+        <span class="kicker">Experience &amp; Education</span>
+        <h2>Building, teaching and <em>learning</em></h2>
       </div>
-      <div class="chips reveal" id="projectFilters" role="tablist" aria-label="Filter projects"></div>
-    </header>
-    <div class="project-grid" id="projectGrid"></div>
-  </section>
+      <div class="timeline" id="timeline"></div>
+    </section>
 
-  <!-- ============ SKILLS ============ -->
-  <section id="skills" class="section">
-    <header class="section-head">
-      <p class="section-label reveal"><span>04</span> Capabilities</p>
-      <h2 class="section-title split">The <em>toolkit</em>.</h2>
-    </header>
-    <div class="skill-grid" id="skillGrid"></div>
-  </section>
-
-  <!-- ============ SERVICES ============ -->
-  <section id="services" class="section">
-    <header class="section-head">
-      <p class="section-label reveal"><span>05</span> Services</p>
-      <h2 class="section-title split">What I can <em>do</em> for you.</h2>
-    </header>
-    <div class="service-grid" id="serviceGrid"></div>
-  </section>
-
-  <!-- ============ EDUCATION ============ -->
-  <section id="education" class="section">
-    <header class="section-head">
-      <p class="section-label reveal"><span>06</span> Education</p>
-      <h2 class="section-title split">Academic <em>journey</em>.</h2>
-    </header>
-    <div class="edu-grid">
-      <ol class="edu-list" id="educationList"></ol>
-      <div class="edu-side">
-        <p class="mini-label">Professional development</p>
-        <div id="platformList" class="platform-list"></div>
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="section-head reveal">
+        <span class="kicker">Projects</span>
+        <h2>Selected <em>work</em></h2>
+        <p class="section-sub">Filter by area, and open any project for details.</p>
       </div>
-    </div>
-  </section>
+      <div class="tabs reveal" id="projectFilters" role="tablist"></div>
+      <div class="project-grid" id="projectGrid"></div>
+    </section>
 
-  <!-- ============ CERTIFICATIONS ============ -->
-  <section id="certifications" class="section">
-    <header class="section-head section-head-row">
-      <div>
-        <p class="section-label reveal"><span>07</span> Certifications</p>
-        <h2 class="section-title split"><span id="certCount">15</span> certificates. <em>Always</em> learning.</h2>
+    <!-- Skills -->
+    <section class="section alt" id="skills">
+      <div class="section-head reveal">
+        <span class="kicker">Skills</span>
+        <h2>Technologies &amp; <em>tools</em></h2>
       </div>
-      <div class="chips reveal" id="certFilters" role="tablist" aria-label="Filter certificates"></div>
-    </header>
-    <div class="cert-grid" id="certGrid"></div>
-    <div class="center-row"><button class="btn btn-ghost" id="certMore" type="button" data-magnetic hidden>Show all certificates</button></div>
-  </section>
-
-  <!-- ============ WORKSPACE TEASER ============ -->
-  <section class="section">
-    <a href="research.html" class="workspace-teaser reveal" data-cursor="Open">
-      <div>
-        <p class="section-label"><span>08</span> Workspace</p>
-        <h2 class="workspace-teaser-title">My document library</h2>
-        <p class="workspace-teaser-text">Notes, research and class material, all searchable and readable in the browser. <span id="docCount"></span></p>
+      <div class="tabs reveal" id="skillTabs" role="tablist"></div>
+      <div class="skill-bar">
+        <p class="skill-hint" id="skillsHint">Grab a block to pick it up, throw it or stack it.</p>
+        <button class="btn btn-small btn-ghost" id="skillsReset" type="button">Drop again</button>
       </div>
-      <span class="workspace-teaser-arrow" aria-hidden="true">↗</span>
-      <div class="workspace-teaser-stack" aria-hidden="true"><span></span><span></span><span></span></div>
-    </a>
-  </section>
+      <div class="skill-grid" id="skillGrid" role="list" aria-label="Skills"></div>
+    </section>
 
-  <!-- ============ CONTACT ============ -->
-  <section id="contact" class="section contact">
-    <p class="section-label reveal"><span>09</span> Contact</p>
-    <h2 class="contact-title split">Let's build something <em>useful</em>.</h2>
-    <p class="contact-text reveal">Open to opportunities, collaborations and conversations about technology. For studio projects, reach SAMUFORGE at <a class="link-underline" href="mailto:contact@samuforge.com">contact@samuforge.com</a>.</p>
-    <div class="contact-actions reveal">
-      <a href="mailto:saada5ridi@gmail.com" class="btn btn-primary btn-lg" data-magnetic>Email me <span aria-hidden="true">→</span></a>
-      <button type="button" class="btn btn-ghost btn-lg" id="copyEmail" data-magnetic>Copy email</button>
-    </div>
-    <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
-    <ul class="socials reveal" id="socialList"></ul>
-  </section>
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="section-head reveal">
+        <span class="kicker">Services</span>
+        <h2>What I <em>do</em></h2>
+        <p class="section-sub">Pick a service to email me with the subject already filled in.</p>
+      </div>
+      <div class="service-grid" id="serviceGrid"></div>
+    </section>
 
-  <section class="org-ribbon" aria-labelledby="orgRibbonTitle">
-    <p class="org-ribbon-title" id="orgRibbonTitle">Worked with, studied at &amp; learned from</p>
-    <div class="org-ribbon-viewport">
-      <ul class="org-ribbon-track" id="orgTrack"></ul>
-    </div>
-  </section>
+    <!-- Certifications -->
+    <section class="section alt" id="certifications">
+      <div class="section-head reveal">
+        <span class="kicker">Certifications</span>
+        <h2>Credentials &amp; <em>courses</em></h2>
+        <p class="section-sub">Select a certificate to view it, or verify it with the issuer.</p>
+      </div>
+      <div class="cert-grid" id="certGrid"></div>
+      <div class="platforms" id="platforms"></div>
+      <div class="partner-strip reveal" id="partnerStrip" aria-label="Organisations"></div>
+    </section>
 
-</main>
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="section-head reveal">
+        <span class="kicker">Contact</span>
+        <h2>Let’s build something <em>useful</em></h2>
+        <p class="section-sub">Open to opportunities, collaborations and conversations about technology.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-cards reveal">
+          <button class="contact-card" id="copyEmail" type="button">
+            <span class="info-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <div><h4>Email</h4><p>saada5ridi@gmail.com</p><small>Click to copy</small></div>
+          </button>
+          <a class="contact-card" href="mailto:contact@samuforge.com">
+            <img src="images/samuforge-logo.svg" alt="" class="keep" />
+            <div><h4>Studio projects</h4><p>contact@samuforge.com</p><small>samuforge.com</small></div>
+          </a>
+          <a class="contact-card" href="https://github.com/MuhammadAfridi1" target="_blank" rel="noopener">
+            <img src="images/tech/github.svg" alt="" />
+            <div><h4>GitHub</h4><p>@MuhammadAfridi1</p></div>
+          </a>
+          <a class="contact-card" href="https://www.instagram.com/mafridi_01/" target="_blank" rel="noopener">
+            <span class="info-icon"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></span>
+            <div><h4>Instagram</h4><p>@mafridi_01</p></div>
+          </a>
+        </div>
+        <form class="contact-form reveal" id="contactForm">
+          <div class="row">
+            <label>Name<input type="text" id="cName" required /></label>
+            <label>Email<input type="email" id="cEmail" required /></label>
+          </div>
+          <label>Subject
+            <select id="cTopic">
+              <option>Job or internship opportunity</option>
+              <option>SAMUFORGE project enquiry</option>
+              <option>Collaboration</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Message<textarea id="cMsg" rows="5" required></textarea></label>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="form-note">This opens your email application with the message ready to send.</p>
+        </form>
+      </div>
+    </section>
+  </main>
 
-<footer class="site-footer">
-  <div class="footer-inner">
-    <p class="footer-big" aria-hidden="true">AFRIDI</p>
-    <div class="footer-row">
-      <p>© <span id="year"></span> Muhammad Saad Afridi</p>
-      <p class="footer-hint">Press <kbd>Ctrl</kbd> <kbd>K</kbd> to navigate</p>
-      <a href="#home" class="link-underline">Back to top ↑</a>
+  <footer class="footer">
+    <p>© <span id="year"></span> Muhammad Saad Afridi · Founder, <a href="https://samuforge.com" target="_blank" rel="noopener">SAMUFORGE</a></p>
+    <p class="footer-small"><a href="research.html">Workspace</a> · <a href="#home">Back to top ↑</a></p>
+  </footer>
+
+  <!-- Project modal -->
+  <div class="modal" id="projectModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close aria-label="Close">✕</button>
+      <div id="modalBody"></div>
     </div>
   </div>
-</footer>
 
-<!-- Project detail -->
-<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" hidden>
-  <div class="modal-backdrop" data-close></div>
-  <article class="modal-panel project-detail">
-    <button class="modal-close" type="button" data-close aria-label="Close">✕</button>
-    <div class="project-detail-art" id="projectModalArt"></div>
-    <div class="project-detail-body">
-      <p class="project-detail-meta" id="projectModalMeta"></p>
-      <h3 id="projectModalTitle"></h3>
-      <p id="projectModalSummary" class="project-detail-summary"></p>
-      <ul id="projectModalHighlights" class="project-detail-list"></ul>
-      <ul id="projectModalStack" class="tag-list"></ul>
-      <div id="projectModalLinks" class="project-detail-links"></div>
+  <!-- Certificate lightbox -->
+  <div class="modal" id="lightbox" aria-hidden="true">
+    <div class="lightbox-card" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close aria-label="Close">✕</button>
+      <img id="lightboxImg" alt="" />
+      <div class="lightbox-bar">
+        <p id="lightboxTitle"></p>
+        <div id="lightboxLinks"></div>
+      </div>
     </div>
-  </article>
-</div>
-
-<!-- Certificate lightbox -->
-<div class="modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" hidden>
-  <div class="modal-backdrop" data-close></div>
-  <figure class="modal-panel lightbox">
-    <button class="modal-close" type="button" data-close aria-label="Close">✕</button>
-    <button class="lightbox-nav prev" type="button" data-step="-1" aria-label="Previous certificate">←</button>
-    <img id="certModalImg" src="" alt="">
-    <button class="lightbox-nav next" type="button" data-step="1" aria-label="Next certificate">→</button>
-    <figcaption><strong id="certModalTitle"></strong><span id="certModalIssuer"></span><span class="lightbox-links" id="certModalLinks" hidden></span></figcaption>
-  </figure>
-</div>
-
-<!-- Command palette -->
-<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command menu" hidden>
-  <div class="modal-backdrop" data-close></div>
-  <div class="palette-panel">
-    <input type="text" id="paletteInput" placeholder="Jump to a section, project or action…" aria-label="Search commands" autocomplete="off">
-    <ul id="paletteList" role="listbox"></ul>
   </div>
-</div>
 
-<script src="data/site-data.js?v=202612142152"></script>
-<script src="data/documents.js?v=202612142152"></script>
-<script src="assets/js/core.js?v=202612142152"></script>
-<script src="assets/js/clickfx.js?v=202612142152"></script>
-<script src="data/music.js?v=202612142152"></script>
-<script src="assets/js/music.js?v=202612142152"></script>
-<script src="assets/js/eras.js?v=202612142152"></script>
-<script src="assets/js/library.js?v=202612142152"></script>
-<script src="assets/js/home.js?v=202612142152"></script>
-<script src="assets/js/assistant.js?v=202612142152"></script>
+  <!-- Portfolio assistant -->
+  <button class="chat-fab" id="chatFab" aria-label="Open portfolio assistant">
+    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="chat" id="chat" aria-hidden="true">
+    <div class="chat-head">
+      <img src="images/profile.webp" alt="" />
+      <div><strong>Portfolio assistant</strong><small>Ask about Muhammad’s work</small></div>
+      <button class="chat-close" id="chatClose" aria-label="Close assistant">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-quick" id="chatQuick">
+      <button>SAMUFORGE</button><button>Projects</button><button>Experience</button><button>Skills</button><button>Contact</button>
+    </div>
+    <form class="chat-input" id="chatForm">
+      <input id="chatText" placeholder="Type a question…" autocomplete="off" aria-label="Your question" />
+      <button type="submit" aria-label="Send">➤</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <button class="sound-btn" id="soundBtn" type="button" hidden></button>
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <script src="assets/js/vendor/matter.min.js"></script>
+  <script src="data/portfolio.js?v=1"></script>
+  <script src="assets/js/main.js?v=1"></script>
+  <script src="assets/js/weather.js?v=1"></script>
+  <script src="assets/js/buddy.js?v=1"></script>
 </body>
 </html>

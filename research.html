@@ -1,153 +1,91 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" data-theme="light" data-palette="teal">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Workspace | Muhammad Saad Afridi</title>
-<meta name="description" content="Muhammad Saad Afridi's document library: notes, research and class material you can search, read and download.">
-<meta name="theme-color" content="#030909">
-<link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-
-<script>
-  if (localStorage.getItem('theme') !== 'dark') document.documentElement.classList.add('light');
-  (function () {
-    var s = localStorage.getItem('scheme'), d = document.documentElement;
-    if (s && /^(ocean|violet|amber)$/.test(s)) d.setAttribute('data-scheme', s);
-    if (localStorage.getItem('cvd') === 'on') d.setAttribute('data-cvd', 'on');
-    var e = localStorage.getItem('era');
-    if (e && /^(win98|arcade|y2k|future)$/.test(e)) {
-      d.setAttribute('data-era', e);
-      var m = localStorage.getItem('era-light-' + e);
-      d.classList.toggle('light', m ? m === 'light' : (e === 'win98' || e === 'y2k'));
-    }
-  })();
-</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css?v=202612142152">
-<link rel="stylesheet" href="assets/css/music.css?v=202612142152">
-<link rel="stylesheet" href="assets/css/workspace.css?v=202612142152">
-<link rel="stylesheet" href="assets/css/eras.css?v=202612142152">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workspace · Muhammad Saad Afridi</title>
+  <meta name="description" content="Muhammad Saad Afridi's document library: notes, research and class material, searchable and readable in the browser." />
+  <meta name="theme-color" content="#f8fbfb" />
+  <link rel="icon" href="images/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=1" />
+  <script>
+    try {
+      var p = JSON.parse(localStorage.getItem("ma_palette")), t = JSON.parse(localStorage.getItem("ma_theme"));
+      if (p) document.documentElement.dataset.palette = p;
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
 </head>
-<body class="page-workspace">
-
-<a href="#main" class="skip-link">Skip to content</a>
-<div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"><span class="cursor-label"></span></div></div>
-<div class="scroll-progress" aria-hidden="true"><span></span></div>
-<div class="ambient" aria-hidden="true"></div>
-
-<header class="site-header" id="siteHeader">
-  <nav class="nav" aria-label="Primary">
-    <a href="index.html" class="nav-brand" data-magnetic><span class="nav-brand-mark">MA</span><span>AFRIDI</span></a>
-    <ul class="nav-links">
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="index.html#projects">Projects</a></li>
-      <li><a href="index.html#certifications">Certifications</a></li>
-      <li><a href="research.html" class="is-active">Workspace</a></li>
-    </ul>
+<body>
+  <header class="nav scrolled" id="nav">
+    <a href="index.html" class="nav-logo" aria-label="Muhammad Saad Afridi, portfolio home"><span class="mono">&lt;MA/&gt;</span> Muhammad Afridi</a>
     <div class="nav-actions">
-      <button class="appearance-toggle" type="button" aria-label="Colour scheme and accessibility" aria-haspopup="dialog" aria-expanded="false">
-        <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.2" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>
-      </button>
-      <button class="theme-toggle" type="button" aria-label="Toggle colour theme">
-        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
-        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
-      </button>
-      <a href="index.html" class="nav-cta" data-magnetic><span aria-hidden="true">←</span> Portfolio</a>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+      <a href="index.html" class="btn btn-small btn-ghost">← Portfolio</a>
     </div>
-    <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
-  </nav>
-</header>
+  </header>
 
-<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-  <nav class="mobile-menu-links" aria-label="Mobile">
-    <a href="index.html">Home</a>
-    <a href="index.html#projects">Projects</a>
-    <a href="index.html#certifications">Certifications</a>
-    <a href="research.html">Workspace</a>
-  </nav>
-</div>
+  <main>
+    <section class="section ws">
+      <div class="section-head">
+        <span class="kicker">Workspace</span>
+        <h2>My document <em>library</em></h2>
+        <p class="section-sub">Explore, read and download my notes, research and class documents.</p>
+      </div>
 
-<main id="main" class="ws">
-  <section class="ws-hero">
-    <p class="section-label reveal"><span>◆</span> Workspace</p>
-    <h1 class="ws-title split">The <em>library</em>.</h1>
-    <p class="ws-sub reveal">Explore, read and download my notes, research and class documents.</p>
-    <dl class="ws-stats reveal">
-      <div><dt id="statDocs">–</dt><dd>Documents</dd></div>
-      <div><dt id="statCats">–</dt><dd>Categories</dd></div>
-      <div><dt id="statSize">–</dt><dd>Total size</dd></div>
-    </dl>
-  </section>
+      <div class="ws-stats">
+        <div><strong id="statDocs">–</strong><span>Documents</span></div>
+        <div><strong id="statCats">–</strong><span>Categories</span></div>
+        <div><strong id="statSize">–</strong><span>Total size</span></div>
+      </div>
 
-  <section class="ws-toolbar reveal" aria-label="Search and filter">
-    <label class="ws-search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.6-4.6"/></svg>
-      <input type="search" id="searchInput" placeholder="Search documents…" aria-label="Search documents" autocomplete="off">
-      <kbd>/</kbd>
-    </label>
-    <div class="ws-controls">
-      <select id="sortSelect" aria-label="Sort documents">
-        <option value="az">Title A–Z</option>
-        <option value="za">Title Z–A</option>
-        <option value="size">Largest first</option>
-      </select>
-      <div class="ws-view" role="group" aria-label="Layout">
-        <button type="button" data-view="grid" class="is-active" aria-label="Grid view" aria-pressed="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        </button>
-        <button type="button" data-view="list" aria-label="List view" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
-        </button>
+      <div class="ws-toolbar">
+        <input type="search" id="searchInput" placeholder="Search documents…" aria-label="Search documents" autocomplete="off" />
+        <select id="sortSelect" aria-label="Sort documents">
+          <option value="az">Title A–Z</option>
+          <option value="za">Title Z–A</option>
+          <option value="size">Largest first</option>
+        </select>
+      </div>
+      <div class="tabs" id="categoryTabs" role="tablist" aria-label="Categories"></div>
+      <p class="ws-count" id="documentCount" aria-live="polite"></p>
+
+      <div class="ws-grid" id="docGrid"></div>
+
+      <div class="ws-empty" id="emptyMessage" hidden>
+        <span class="info-icon"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        <h3 id="emptyTitle">No documents found</h3>
+        <p id="emptyText">Try searching with a different keyword.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Muhammad Saad Afridi · Document library</p>
+    <p class="footer-small"><a href="index.html">← Back to portfolio</a></p>
+  </footer>
+
+  <!-- Document viewer -->
+  <div class="modal" id="viewer" aria-hidden="true">
+    <div class="lightbox-card ws-viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+      <button class="modal-close" data-close aria-label="Close">✕</button>
+      <iframe id="viewerFrame" title="Document"></iframe>
+      <div class="lightbox-bar">
+        <p id="viewerTitle"></p>
+        <div id="lightboxLinks">
+          <a id="viewerOpen" class="btn btn-small btn-ghost" target="_blank" rel="noopener">Open in new tab ↗</a>
+          <a id="viewerDownload" class="btn btn-small btn-primary" download>Download</a>
+        </div>
       </div>
     </div>
-  </section>
-
-  <div class="chips ws-cats" id="categoryChips" role="tablist" aria-label="Categories"></div>
-  <p class="ws-count" id="documentCount" aria-live="polite"></p>
-
-  <div class="pdf-grid" id="pdfGrid"></div>
-
-  <div class="ws-empty" id="emptyMessage" hidden>
-    <div class="ws-empty-art" aria-hidden="true"><span></span><span></span><span></span></div>
-    <h2 id="emptyTitle">No documents found</h2>
-    <p id="emptyText">Try searching with a different keyword.</p>
   </div>
-</main>
 
-<!-- Full-screen viewer -->
-<div class="viewer" id="pdfViewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" hidden>
-  <div class="viewer-bar">
-    <h2 id="viewerTitle">Document</h2>
-    <div class="viewer-actions">
-      <a id="externalLink" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
-      <a id="viewerDownload" class="btn btn-ghost btn-sm">Download ↓</a>
-      <button class="btn btn-primary btn-sm" id="closeViewer" type="button">Close ✕</button>
-    </div>
-  </div>
-  <iframe id="pdfFrame" title="PDF document"></iframe>
-</div>
-
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-row ws-footer">
-      <p>© <span id="year"></span> Muhammad Saad Afridi · Document Library</p>
-      <a href="index.html" class="link-underline">← Back to portfolio</a>
-    </div>
-  </div>
-</footer>
-
-<script src="data/documents.js?v=202612142152"></script>
-<script src="assets/js/core.js?v=202612142152"></script>
-<script src="assets/js/clickfx.js?v=202612142152"></script>
-<script src="data/music.js?v=202612142152"></script>
-<script src="assets/js/music.js?v=202612142152"></script>
-<script src="assets/js/eras.js?v=202612142152"></script>
-<script src="assets/js/library.js?v=202612142152"></script>
-<script src="assets/js/workspace.js?v=202612142152"></script>
+  <script src="data/documents.js?v=1"></script>
+  <script src="assets/js/library.js?v=1"></script>
+  <script src="assets/js/workspace.js?v=1"></script>
 </body>
 </html>
