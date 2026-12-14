@@ -70,7 +70,7 @@
       w = hero.offsetWidth; h = hero.offsetHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(110, (w * h) / 14000));
+      const count = Math.round(Math.min(70, (w * h) / 18000));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * w, y: Math.random() * h,
         vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
@@ -101,27 +101,35 @@
       }
       for (const s of shocks) s.r += 9;
       shocks = shocks.filter((s) => s.r < 380);
+      // Lines are grouped into 4 opacity buckets so each frame needs only a few stroke() calls
+      const B = 4, paths = [], mpaths = [];
+      for (let k = 0; k < B; k++) { paths.push(new Path2D()); mpaths.push(new Path2D()); }
+      const dots = new Path2D();
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
         for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 120) {
-            ctx.strokeStyle = `rgba(${color}, ${(1 - d / 120) * 0.22})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          const b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+          if (d2 < 14400) {
+            const k = Math.min(B - 1, Math.floor((Math.sqrt(d2) / 120) * B));
+            paths[k].moveTo(a.x, a.y); paths[k].lineTo(b.x, b.y);
           }
         }
         if (mouseIn) {
-          const d = Math.hypot(a.x - mx, a.y - my);
-          if (d < 180) {
-            ctx.strokeStyle = `rgba(${color}, ${(1 - d / 180) * 0.55})`;
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx, my); ctx.stroke();
+          const dx = a.x - mx, dy = a.y - my, d2 = dx * dx + dy * dy;
+          if (d2 < 32400) {
+            const k = Math.min(B - 1, Math.floor((Math.sqrt(d2) / 180) * B));
+            mpaths[k].moveTo(a.x, a.y); mpaths[k].lineTo(mx, my);
           }
         }
-        ctx.fillStyle = `rgba(${color}, 0.7)`;
-        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+        dots.moveTo(a.x + a.r, a.y); dots.arc(a.x, a.y, a.r, 0, Math.PI * 2);
       }
+      ctx.lineWidth = 1;
+      for (let k = 0; k < B; k++) {
+        const t = (k + 0.5) / B;
+        ctx.strokeStyle = `rgba(${color}, ${((1 - t) * 0.22).toFixed(3)})`; ctx.stroke(paths[k]);
+        if (mouseIn) { ctx.strokeStyle = `rgba(${color}, ${((1 - t) * 0.55).toFixed(3)})`; ctx.stroke(mpaths[k]); }
+      }
+      ctx.fillStyle = `rgba(${color}, 0.7)`; ctx.fill(dots);
       requestAnimationFrame(draw);
     }
     readColor(); resize(); draw();
@@ -159,18 +167,31 @@
     });
     if (!finePointer || reduceMotion) return;
     const chars = $$('.ch', name);
-    let raf = null;
+    let raf = null, visible = true, centers = null, box = null, active = false;
+    const measure = () => {
+      // page coordinates, taken with the letters at rest
+      centers = chars.map((ch) => { const r = ch.getBoundingClientRect(); return { x: r.left + r.width / 2 + scrollX - (ch._tx || 0), y: r.top + r.height / 2 + scrollY - (ch._ty || 0) }; });
+      const r = name.getBoundingClientRect();
+      box = { l: r.left + scrollX - 170, r: r.right + scrollX + 170, t: r.top + scrollY - 170, b: r.bottom + scrollY + 170 };
+    };
+    addEventListener('resize', () => { centers = null; }, { passive: true });
+    if (document.fonts) document.fonts.ready.then(() => { centers = null; });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(name);
+    const reset = () => { if (!active) return; active = false; chars.forEach((ch) => { ch.style.transform = ''; ch._tx = ch._ty = 0; }); };
     addEventListener('pointermove', () => {
-      if (raf) return;
+      if (raf || !visible) return;
       raf = requestAnimationFrame(() => {
         raf = null;
-        chars.forEach((ch) => {
-          const r = ch.getBoundingClientRect();
-          const dx = pointer.x - (r.left + r.width / 2);
-          const dy = pointer.y - (r.top + r.height / 2);
-          const d = Math.hypot(dx, dy);
+        if (!centers) measure();
+        const px = pointer.x + scrollX, py = pointer.y + scrollY;
+        if (px < box.l || px > box.r || py < box.t || py > box.b) return reset();
+        active = true;
+        chars.forEach((ch, i) => {
+          const dx = px - centers[i].x, dy = py - centers[i].y;
+          const d = Math.hypot(dx, dy) || 1;
           const f = Math.max(0, 1 - d / 160);
-          ch.style.transform = f ? `translate(${(-dx / d) * f * 8}px, ${-f * 14}px) rotate(${(-dx / 160) * f * 10}deg)` : '';
+          ch._tx = f ? (-dx / d) * f * 8 : 0; ch._ty = f ? -f * 14 : 0;
+          ch.style.transform = f ? `translate(${ch._tx}px, ${ch._ty}px) rotate(${(-dx / 160) * f * 10}deg)` : '';
         });
       });
     }, { passive: true });
@@ -240,17 +261,30 @@
     const p = $('#portrait');
     if (!p || !finePointer || reduceMotion) return;
     const hero = $('#home');
+    let raf = null, ex = 0, ey = 0;
     hero.addEventListener('pointermove', (e) => {
-      const r = p.getBoundingClientRect();
-      const px = (e.clientX - (r.left + r.width / 2)) / innerWidth;
-      const py = (e.clientY - (r.top + r.height / 2)) / innerHeight;
-      p.style.transform = `rotateY(${px * 18}deg) rotateX(${-py * 18}deg)`;
-      p.style.setProperty('--px', `${px * 40}px`);
-      p.style.setProperty('--py', `${py * 40}px`);
-      p.style.setProperty('--gx', `${((e.clientX - r.left) / r.width) * 100}%`);
-      p.style.setProperty('--gy', `${((e.clientY - r.top) / r.height) * 100}%`);
-    });
+      ex = e.clientX; ey = e.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = null;
+        const r = p.getBoundingClientRect();
+        const px = (ex - (r.left + r.width / 2)) / innerWidth;
+        const py = (ey - (r.top + r.height / 2)) / innerHeight;
+        p.style.transform = `rotateY(${px * 18}deg) rotateX(${-py * 18}deg)`;
+        p.style.setProperty('--px', `${px * 40}px`);
+        p.style.setProperty('--py', `${py * 40}px`);
+        p.style.setProperty('--gx', `${((ex - r.left) / r.width) * 100}%`);
+        p.style.setProperty('--gy', `${((ey - r.top) / r.height) * 100}%`);
+      });
+    }, { passive: true });
     hero.addEventListener('pointerleave', () => { p.style.transform = ''; p.style.setProperty('--px', '0px'); p.style.setProperty('--py', '0px'); });
+  })();
+
+  /* ================= Pause animations in sections that are off screen ================= */
+  (function pauseOffscreen() {
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('is-offscreen', !e.isIntersecting)), { rootMargin: '200px 0px' });
+    $$('main > section, .org-ribbon').forEach((s) => io.observe(s));
   })();
 
   /* ================= Marquee: speeds up with scroll velocity ================= */
@@ -259,18 +293,25 @@
     if (!track) return;
     track.innerHTML = track.innerHTML.repeat(4);
     if (reduceMotion) return;
-    let x = 0, last = scrollY, boost = 0, dir = 1;
-    (function loop() {
+    let x = 0, last = scrollY, boost = 0, dir = 1, half = 0, on = false, raf = null;
+    const measure = () => { half = track.scrollWidth / 2; };
+    measure();
+    addEventListener('resize', measure, { passive: true });
+    if (document.fonts) document.fonts.ready.then(measure);
+    function loop() {
+      if (!on) { raf = null; return; }
       const dy = scrollY - last; last = scrollY;
       if (dy) dir = dy > 0 ? 1 : -1;
       boost = boost * 0.92 + Math.min(Math.abs(dy), 60) * 0.08;
       x -= (0.6 + boost * 0.6) * dir;
-      const half = track.scrollWidth / 2;
-      if (x <= -half) x += half;
-      if (x > 0) x -= half;
+      if (half) { if (x <= -half) x += half; if (x > 0) x -= half; }
       track.style.transform = `translate3d(${x}px, 0, 0)`;
-      requestAnimationFrame(loop);
-    })();
+      raf = requestAnimationFrame(loop);
+    }
+    new IntersectionObserver(([e]) => {
+      on = e.isIntersecting;
+      if (on && !raf) { last = scrollY; raf = requestAnimationFrame(loop); }
+    }).observe(track);
   })();
 
   /* ================= Experience ================= */

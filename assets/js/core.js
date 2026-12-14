@@ -183,7 +183,9 @@
   function frame() {
     pointer.sx = lerp(pointer.sx, pointer.x, 0.08);
     pointer.sy = lerp(pointer.sy, pointer.y, 0.08);
-    if (ambient && pointer.active) ambient.style.transform = `translate3d(${pointer.sx}px, ${pointer.sy}px, 0)`;
+    if (ambient && pointer.active && (Math.abs(pointer.sx - pointer.x) > 0.3 || Math.abs(pointer.sy - pointer.y) > 0.3)) {
+      ambient.style.transform = `translate3d(${pointer.sx}px, ${pointer.sy}px, 0)`;
+    }
     requestAnimationFrame(frame);
   }
   if (!reduceMotion) requestAnimationFrame(frame);
