@@ -62,6 +62,7 @@
     const ctx = canvas.getContext('2d');
     const hero = $('#home');
     let w, h, dpr, nodes = [], color = '34, 214, 216', running = true;
+    let shocks = [];
 
     function readColor() { color = getComputedStyle(document.documentElement).getPropertyValue('--particle').trim() || '34, 214, 216'; }
     function resize() {
@@ -87,12 +88,19 @@
           const dx = mx - n.x, dy = my - n.y, d = Math.hypot(dx, dy);
           if (d < 200 && d > 1) { n.vx += (dx / d) * 0.012; n.vy += (dy / d) * 0.012; }
         }
-        n.vx *= 0.985; n.vy *= 0.985;
+        for (const s of shocks) {
+          const sx = n.x - s.x, sy = n.y - s.y, sd = Math.hypot(sx, sy) || 1;
+          if (Math.abs(sd - s.r) < 30) { const f = (1 - s.r / 380) * 2.4; n.vx += (sx / sd) * f; n.vy += (sy / sd) * f; }
+        }
+        const fast = Math.hypot(n.vx, n.vy) > 1;
+        n.vx *= fast ? 0.94 : 0.985; n.vy *= fast ? 0.94 : 0.985;
         n.vx += (Math.random() - 0.5) * 0.02; n.vy += (Math.random() - 0.5) * 0.02;
         n.x += n.vx; n.y += n.vy;
-        if (n.x < 0 || n.x > w) n.vx *= -1;
-        if (n.y < 0 || n.y > h) n.vy *= -1;
+        if (n.x < 0) { n.x = 0; n.vx = Math.abs(n.vx); } else if (n.x > w) { n.x = w; n.vx = -Math.abs(n.vx); }
+        if (n.y < 0) { n.y = 0; n.vy = Math.abs(n.vy); } else if (n.y > h) { n.y = h; n.vy = -Math.abs(n.vy); }
       }
+      for (const s of shocks) s.r += 9;
+      shocks = shocks.filter((s) => s.r < 380);
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
         for (let j = i + 1; j < nodes.length; j++) {
@@ -119,6 +127,11 @@
     readColor(); resize(); draw();
     addEventListener('resize', resize);
     document.addEventListener('themechange', readColor);
+    document.addEventListener('fx:shock', (e) => {
+      if (!running) return;
+      const rect = canvas.getBoundingClientRect();
+      shocks.push({ x: e.detail.x - rect.left, y: e.detail.y - rect.top, r: 0 });
+    });
     new IntersectionObserver(([e]) => {
       const was = running; running = e.isIntersecting;
       if (running && !was) requestAnimationFrame(draw);
@@ -452,15 +465,29 @@
     let filter = 'All', expanded = false;
     const limit = () => (innerWidth <= 680 ? 4 : innerWidth <= 1100 ? 6 : 8);
 
+    const initials = (s) => s.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+    const mark = (c) => c.logo
+      ? `<span class="cert-logo${c.logoFill ? ' is-fill' : ''}"><img src="${esc(c.logo)}" alt="" loading="lazy"></span>`
+      : `<span class="cert-logo is-mono${(c.mono || '').length > 2 ? ' is-long' : ''}" aria-hidden="true">${esc(c.mono || initials(c.issuer))}</span>`;
+    const ARROW = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const links = (c, i) => [
+      c.pdf
+        ? `<a class="cert-link" href="${esc(c.pdf)}" target="_blank" rel="noopener">View PDF</a>`
+        : `<button type="button" class="cert-link" data-view="${i}">View</button>`,
+      c.verify ? `<a class="cert-link" href="${esc(c.verify)}" target="_blank" rel="noopener">Verify ${ARROW}</a>` : ''
+    ].join('');
+
     grid.innerHTML = certs.map((c, i) => `
-      <button type="button" class="cert-card" data-index="${i}" data-cat="${esc(c.category)}" data-cursor="Zoom" aria-label="View certificate: ${esc(c.title)}">
-        <div class="cert-thumb"><img src="${esc(c.img)}" alt="" loading="lazy"></div>
-        <div class="cert-info">
-          <span class="cert-badge">${esc(c.category)}</span>
-          <strong>${esc(c.title)}</strong>
-          <span class="cert-issuer">${esc(c.issuer)}</span>
-        </div>
-      </button>`).join('');
+      <article class="cert-card" data-index="${i}" data-cat="${esc(c.category)}">
+        <button type="button" class="cert-open" data-view="${i}" data-cursor="Zoom" aria-label="View certificate: ${esc(c.title)}">
+          <span class="cert-thumb"><img src="${esc(c.img)}" alt="" loading="lazy"></span>
+          <span class="cert-info">
+            <span class="cert-badge">${esc(c.category)}</span>
+            <span class="cert-head">${mark(c)}<span><strong>${esc(c.title)}</strong><span class="cert-issuer">${esc(c.issuer)}</span></span></span>
+          </span>
+        </button>
+        <div class="cert-links">${links(c, i)}</div>
+      </article>`).join('');
     const cards = $$('.cert-card', grid);
 
     function apply(animate) {
@@ -511,13 +538,22 @@
       $('#certModalImg').alt = `${c.title} certificate`;
       $('#certModalTitle').textContent = c.title;
       $('#certModalIssuer').textContent = c.issuer;
+      const L = $('#certModalLinks');
+      L.innerHTML = [
+        c.pdf ? `<a class="cert-link" href="${esc(c.pdf)}" target="_blank" rel="noopener">View PDF</a>` : '',
+        c.verify ? `<a class="cert-link" href="${esc(c.verify)}" target="_blank" rel="noopener">Verify ${ARROW}</a>` : ''
+      ].join('');
+      L.hidden = !L.innerHTML;
     }
     function step(dir) {
       const idx = visibleIdx();
       const pos = idx.indexOf(current);
       show(idx[(pos + dir + idx.length) % idx.length]);
     }
-    cards.forEach((card) => card.addEventListener('click', () => { show(+card.dataset.index); modal.open(); }));
+    grid.addEventListener('click', (e) => {
+      const v = e.target.closest('[data-view]');
+      if (v) { show(+v.dataset.view); modal.open(); }
+    });
     $$('.lightbox-nav', modalEl).forEach((b) => b.addEventListener('click', () => step(+b.dataset.step)));
     addEventListener('keydown', (e) => {
       if (!modal.isOpen) return;

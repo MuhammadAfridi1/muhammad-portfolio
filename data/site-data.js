@@ -258,21 +258,21 @@ window.SITE_DATA = {
      CERTIFICATIONS — put the image in /images and add a line here
      --------------------------------------------------------------- */
   certifications: [
-    { title: 'FUTURES: Android Programming', issuer: 'UC San Diego Extended Studies', category: 'Programming', img: 'images/Android-Programming.webp' },
-    { title: 'CS50x: Introduction to Computer Science', issuer: 'Harvard University', category: 'Programming', img: 'images/CS50x.webp' },
-    { title: 'Programming for Everybody', issuer: 'University of Michigan', category: 'Programming', img: 'images/ProgrammingforEverybody.webp' },
-    { title: 'Create Your First Python Program', issuer: 'Microsoft', category: 'Programming', img: 'images/FirstPython.webp' },
-    { title: 'GitHub Foundations', issuer: 'Microsoft', category: 'Programming', img: 'images/Github.webp' },
-    { title: 'Programming Foundations: Fundamentals', issuer: 'LinkedIn Learning', category: 'Programming', img: 'images/Programmingfoundations.webp' },
-    { title: 'Building AI Powered Chatbots', issuer: 'IBM', category: 'AI', img: 'images/AIPowered.webp' },
-    { title: 'Introduction to Artificial Intelligence', issuer: 'IBM', category: 'AI', img: 'images/IntroAI.webp' },
-    { title: 'Build & Deploy AI Messenger Chatbot', issuer: 'Coursera Guided Project', category: 'AI', img: 'images/BuildAndDeploy.webp' },
-    { title: 'Google Soft Skills Program', issuer: 'Google · PAFLA', category: 'Professional', img: 'images/Softskills.webp' },
-    { title: 'EF SET English Certificate', issuer: 'EF Standard English Test', category: 'Languages', img: 'images/EFSET.webp' },
-    { title: 'IELTS Writing Section Skills Mastery', issuer: 'UC Irvine · Coursera', category: 'Languages', img: 'images/IELTS.webp' },
-    { title: 'Korean First Step', issuer: 'Basic Korean language', category: 'Languages', img: 'images/Korean.webp' },
-    { title: 'Introductory Human Physiology', issuer: 'Duke University', category: 'General', img: 'images/Duke.webp' },
-    { title: 'Understanding Body Signals', issuer: 'University of Pennsylvania', category: 'General', img: 'images/Body Signals.webp' },
-    { title: 'Rabies & One Health', issuer: 'World Health Organization', category: 'General', img: 'images/RabiesOneHealth.webp' }
+    { title: 'FUTURES: Android Programming', issuer: 'UC San Diego Extended Studies', category: 'Programming', img: 'images/Android-Programming.webp', mono: 'UCSD', pdf: 'certificates/android-programming.pdf' },
+    { title: 'CS50x: Introduction to Computer Science', issuer: 'Harvard University', category: 'Programming', img: 'images/CS50x.webp', mono: 'CS50', pdf: 'certificates/cs50x.pdf', verify: 'https://cs50.harvard.edu/certificates/a4fe408f-fca6-4ea6-9655-3916fbd68fec' },
+    { title: 'Programming for Everybody', issuer: 'University of Michigan', category: 'Programming', img: 'images/ProgrammingforEverybody.webp', logo: 'images/marks/michigan-m.svg', logoFill: true, verify: 'https://coursera.org/verify/UBC1ANOTDSMP' },
+    { title: 'Create Your First Python Program', issuer: 'Microsoft', category: 'Programming', img: 'images/FirstPython.webp', logo: 'images/marks/microsoft.svg', verify: 'https://coursera.org/verify/RTLUFSZEDBT2' },
+    { title: 'GitHub Foundations', issuer: 'Microsoft', category: 'Programming', img: 'images/Github.webp', logo: 'images/marks/microsoft.svg', pdf: 'certificates/github-foundations.pdf', verify: 'https://learn.microsoft.com/en-us/users/muhammadsaadafridi-7928/credentials/certification/github-foundations' },
+    { title: 'Programming Foundations: Fundamentals', issuer: 'LinkedIn Learning', category: 'Programming', img: 'images/Programmingfoundations.webp', logo: 'images/marks/linkedin.svg', verify: 'https://www.linkedin.com/learning/certificates/1667079e48ef662e6616a7d1527634b85732365eb477a8a32cfe112765870e82' },
+    { title: 'Building AI Powered Chatbots', issuer: 'IBM', category: 'AI', img: 'images/AIPowered.webp', logo: 'images/marks/ibm.svg', verify: 'https://coursera.org/verify/7TRBX8Z4DFME' },
+    { title: 'Introduction to Artificial Intelligence', issuer: 'IBM', category: 'AI', img: 'images/IntroAI.webp', logo: 'images/marks/ibm.svg', verify: 'https://coursera.org/verify/57KUTQYN9P6F' },
+    { title: 'Build & Deploy AI Messenger Chatbot', issuer: 'Coursera Guided Project', category: 'AI', img: 'images/BuildAndDeploy.webp', logo: 'images/marks/coursera.svg', verify: 'https://coursera.org/verify/YVGRV2QQ6XG4' },
+    { title: 'Google Soft Skills Program', issuer: 'Google · PAFLA', category: 'Professional', img: 'images/Softskills.webp', logo: 'images/marks/google.svg' },
+    { title: 'EF SET English Certificate', issuer: 'EF Standard English Test', category: 'Languages', img: 'images/EFSET.webp', mono: 'EF', verify: 'https://cert.efset.org/Wd2EsG' },
+    { title: 'IELTS Writing Section Skills Mastery', issuer: 'UC Irvine · Coursera', category: 'Languages', img: 'images/IELTS.webp', logo: 'images/orgs/uci.svg', verify: 'https://coursera.org/verify/RA9ZR4U5SANY' },
+    { title: 'Korean First Step', issuer: 'Basic Korean language', category: 'Languages', img: 'images/Korean.webp', logo: 'images/marks/coursera.svg', verify: 'https://coursera.org/verify/6KTFDXKJW3S2' },
+    { title: 'Introductory Human Physiology', issuer: 'Duke University', category: 'General', img: 'images/Duke.webp', logo: 'images/orgs/duke.svg', verify: 'https://coursera.org/verify/M3595UBAZ6P6' },
+    { title: 'Understanding Body Signals', issuer: 'University of Pennsylvania', category: 'General', img: 'images/Body Signals.webp', logo: 'images/orgs/penn.svg', verify: 'https://coursera.org/verify/RSSE444YM8RX' },
+    { title: 'Rabies & One Health', issuer: 'World Health Organization', category: 'General', img: 'images/RabiesOneHealth.webp', logo: 'images/marks/worldhealthorganization.svg' }
   ]
 };
