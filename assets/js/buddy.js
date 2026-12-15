@@ -116,96 +116,6 @@
   <path d="M20 57 L20 80 Q20 89 13 89 Q7 89 7 82" stroke="#6b6378" stroke-width="3" fill="none" stroke-linecap="round"/>
 </svg>`;
 
-  /* ---------- Jawaria's chibi (from jawariajavid.dev), already dry ---------- */
-  const J_SKIN = "#f7dcc8", J_HIJAB = "#211d28", J_HIJAB_EDGE = "#4b4359", J_BLAZER = "#2a2533";
-  const JAWARIA = `
-<svg class="buddy-svg" viewBox="-10 -22 140 182" aria-hidden="true">
-  <defs>
-    <linearGradient id="jbdUmb" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" class="st1"/><stop offset="1" class="st2"/>
-    </linearGradient>
-    <linearGradient id="jbdLid" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#e4def0"/><stop offset="1" stop-color="#c3b9d6"/>
-    </linearGradient>
-  </defs>
-
-  <!-- open umbrella (only when dry) -->
-  <g class="bd-umbrella">
-    <g transform="rotate(-11 60 -2)">
-      <path d="M14 26 Q16 -8 60 -12 Q104 -8 106 26 Q98.5 20 91 26 Q83.5 20 76 26 Q68 20 60 26 Q52 20 44 26 Q36.5 20 29 26 Q21.5 20 14 26 Z" fill="url(#jbdUmb)"/>
-      <path d="M60 -12 Q48 4 44 26 M60 -12 Q72 4 76 26 M60 -12 Q30 0 29 26 M60 -12 Q90 0 91 26" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>
-      <circle cx="60" cy="-13" r="2.2" class="f2"/>
-    </g>
-    <path d="M58.5 -2 L81 100" stroke="#6b6378" stroke-width="2.2" stroke-linecap="round"/>
-  </g>
-
-  <ellipse class="bd-shadow" cx="60" cy="155" rx="30" ry="4"/>
-  <!-- legs & shoes -->
-  <rect x="50" y="128" width="8.5" height="21" rx="3.5" fill="#2f2a38"/>
-  <rect x="61.5" y="128" width="8.5" height="21" rx="3.5" fill="#2f2a38"/>
-  <ellipse cx="53" cy="150" rx="7.5" ry="4" class="f1"/>
-  <ellipse cx="67" cy="150" rx="7.5" ry="4" class="f1"/>
-  <!-- hijab drape, blazer, shirt -->
-  <path d="M29 64 Q26 104 45 113 Q60 119 75 113 Q94 104 91 64 Z" fill="${J_HIJAB}" stroke="${J_HIJAB_EDGE}" stroke-width="1.2"/>
-  <path d="M35 134 Q34 100 60 97 Q86 100 85 134 Z" fill="${J_BLAZER}"/>
-  <path d="M53.5 98 L60 113 L66.5 98 Z" fill="#fff"/>
-  <path d="M53.5 98 L58 118 M66.5 98 L62 118" stroke="#3d3648" stroke-width="1.4"/>
-  <!-- head: hijab and face -->
-  <circle cx="60" cy="56" r="34" fill="${J_HIJAB}" stroke="${J_HIJAB_EDGE}" stroke-width="1.2"/>
-  <path d="M33 46 Q42 26 60 24" fill="none" stroke="${J_HIJAB_EDGE}" stroke-width="1.2" stroke-linecap="round"/>
-  <ellipse cx="60" cy="63" rx="21.5" ry="23.5" fill="${J_SKIN}"/>
-  <path d="M38.5 58 Q44 40 60 39 Q76 40 81.5 58 Q78 46 60 45 Q42 46 38.5 58 Z" fill="${J_HIJAB}"/>
-  <!-- water sheen on the wet hijab -->
-  <g class="bd-wet-only">
-    <path d="M34 40 Q37 33 42 29" stroke="rgba(190,215,255,.55)" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <path d="M86 44 Q85 38 81 33" stroke="rgba(190,215,255,.45)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-  </g>
-  <!-- cheeks -->
-  <ellipse class="bd-cheek" cx="46" cy="71" rx="4.2" ry="2.5"/>
-  <ellipse class="bd-cheek" cx="74" cy="71" rx="4.2" ry="2.5"/>
-  <path d="M59 68.5 Q60 70 61 68.5" stroke="#d6a48e" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-
-  <!-- wet face: worried eyes, chattering mouth -->
-  <g class="bd-wet-only">
-    <path d="M45 56.5 L54 54" stroke="#3b2a33" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M66 54 L75 56.5" stroke="#3b2a33" stroke-width="1.6" stroke-linecap="round"/>
-    <g class="bd-blink">
-      <ellipse cx="50.5" cy="63" rx="4" ry="5" fill="#2a1f2e"/><ellipse cx="69.5" cy="63" rx="4" ry="5" fill="#2a1f2e"/>
-      <circle cx="52" cy="61" r="1.6" fill="#fff"/><circle cx="71" cy="61" r="1.6" fill="#fff"/>
-      <circle cx="49.5" cy="65" r=".8" fill="#fff"/><circle cx="68.5" cy="65" r=".8" fill="#fff"/>
-    </g>
-    <path class="bd-chatter" d="M53 77 q1.75 -1.6 3.5 0 t3.5 0 t3.5 0 t3.5 0" stroke="#8a4a5a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-    <path class="bd-brr s2" d="M24 64 q-3 4 0 8 M19 61 q-4 7 0 14 M96 64 q3 4 0 8 M101 61 q4 7 0 14" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-  </g>
-  <!-- dry face: happy eyes, smile -->
-  <g class="bd-dry-only">
-    <path d="M46 63 Q50.5 58 55 63" stroke="#2a1f2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <path d="M65 63 Q69.5 58 74 63" stroke="#2a1f2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <path d="M53 74 Q60 83 67 74 Q60 77.5 53 74 Z" fill="#c2456e"/>
-  </g>
-
-  <!-- wet pose: laptop held over her head like a roof -->
-  <g class="bd-wet-only">
-    <path d="M41 103 Q25 72 29 25" stroke="${J_BLAZER}" stroke-width="8" fill="none" stroke-linecap="round"/>
-    <path d="M79 103 Q95 72 91 25" stroke="${J_BLAZER}" stroke-width="8" fill="none" stroke-linecap="round"/>
-    <rect x="18" y="12" width="84" height="10" rx="3" fill="url(#jbdLid)" stroke="#9d93b0" stroke-width="1"/>
-    <circle cx="60" cy="17" r="3.2" class="f1"/>
-    <circle cx="29" cy="24" r="4.2" fill="${J_SKIN}"/><circle cx="91" cy="24" r="4.2" fill="${J_SKIN}"/>
-    <g class="bd-drips" fill="#9cc3f2">
-      <path d="M20 24 q-2 4 0 5.5 q2 -1.5 0 -5.5z"/><path d="M100 24 q-2 4 0 5.5 q2 -1.5 0 -5.5z"/>
-      <path d="M33 30 q-2 4 0 5.5 q2 -1.5 0 -5.5z"/><path d="M87 30 q-2 4 0 5.5 q2 -1.5 0 -5.5z"/>
-    </g>
-  </g>
-  <!-- dry pose: laptop safe at her chest, other hand on the umbrella -->
-  <g class="bd-dry-only">
-    <path d="M41 103 Q33 112 44 117" stroke="${J_BLAZER}" stroke-width="8" fill="none" stroke-linecap="round"/>
-    <path d="M79 103 Q84 102 81 99" stroke="${J_BLAZER}" stroke-width="8" fill="none" stroke-linecap="round"/>
-    <rect x="40" y="101" width="38" height="24" rx="3" fill="url(#jbdLid)" stroke="#9d93b0" stroke-width="1"/>
-    <text x="59" y="116.5" text-anchor="middle" font-family="Consolas, monospace" font-size="7.5" font-weight="700" class="f1">&lt;JJ/&gt;</text>
-    <circle cx="44" cy="117" r="4.2" fill="${J_SKIN}"/><circle cx="81" cy="99" r="4.2" fill="${J_SKIN}"/>
-  </g>
-</svg>`;
-
   /* ---------- build ---------- */
   const buddy = document.createElement("div");
   buddy.className = "buddy";
@@ -219,18 +129,6 @@
   umbrella.title = "Drag me to him!";
   umbrella.innerHTML = CLOSED_UMBRELLA;
   document.body.append(buddy, umbrella);
-
-  /* His friend Jawaria stands next to him, dry under her own umbrella.
-     Clicking her opens her portfolio. */
-  const friend = document.createElement("a");
-  friend.className = "buddy buddy-friend dry";
-  friend.href = "https://jawariajavid.dev";
-  friend.target = "_blank";
-  friend.rel = "noopener";
-  friend.setAttribute("aria-label", "Chibi Jawaria: visit her portfolio at jawariajavid.dev (opens in a new tab)");
-  friend.innerHTML = `<span class="buddy-bubble" aria-hidden="true">Hi, I’m Jawaria! Visit my portfolio →</span>
-    <span class="buddy-body">${JAWARIA}</span>`;
-  document.body.append(friend);
 
   const bubble = buddy.querySelector(".buddy-bubble");
   const body = buddy.querySelector(".buddy-body");
@@ -253,7 +151,7 @@
   setTimeout(() => { if (!dry && root.dataset.weather === "rain") say("Brr… can you help me? Pass me that umbrella!", 5000); }, 3500);
 
   body.addEventListener("click", () => {
-    say(dry ? "That’s my friend Jawaria next to me. Click her to visit her site!" : "Please drag the umbrella over to me!");
+    say(dry ? "Thanks again for the umbrella!" : "Please drag the umbrella over to me!");
   });
 
   /* ---------- states ---------- */
@@ -272,7 +170,6 @@
     buddy.classList.add("celebrate");
     setTimeout(() => buddy.classList.remove("celebrate"), 1400);
     say("Thank you so much! You saved me and my laptop.", 6000);
-    setTimeout(() => { if (root.dataset.weather === "rain") say("That’s my friend Jawaria next to me. Click her to visit her site!", 5000); }, 6500);
     document.dispatchEvent(new CustomEvent("buddy:thanks"));
   };
 
